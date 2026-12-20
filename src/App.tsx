@@ -39,6 +39,13 @@ function setMeta(selector: string, content: string) {
   document.head.querySelector(selector)?.setAttribute('content', content)
 }
 
+// Cria o elemento no <head> se ele ainda não existir (og:url e canonical).
+function upsertHead(selector: string, create: () => HTMLElement, attr: string, value: string) {
+  let el = document.head.querySelector(selector) as HTMLElement | null
+  if (!el) { el = create(); document.head.appendChild(el) }
+  el.setAttribute(attr, value)
+}
+
 function readPref(key: string) {
   try { return localStorage.getItem(key) === '1' } catch { return false }
 }
@@ -68,6 +75,9 @@ export default function App() {
     setMeta('meta[name="description"]', description)
     setMeta('meta[property="og:title"]', title)
     setMeta('meta[property="og:description"]', description)
+    const url = `${window.location.origin}${location.pathname}`
+    upsertHead('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }), 'href', url)
+    upsertHead('meta[property="og:url"]', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:url'); return m }, 'content', url)
   }, [location.pathname])
 
   useEffect(() => {

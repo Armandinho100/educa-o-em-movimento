@@ -148,10 +148,10 @@ main{overflow-x:clip}
 .about-lede{font:400 clamp(1.5rem,2.7vw,2.1rem)/1.32 var(--display);color:var(--teal)}
 .about-blocks{display:grid;grid-template-columns:1fr;gap:22px}
 .about-block{padding-top:16px;border-top:2px solid var(--line);font-size:1.05rem;line-height:1.75;color:var(--ink);max-width:36rem}
-.about-quote{margin:4px 0 0;padding:22px 26px;border-left:5px solid var(--saffron);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--sun);font:400 1.2rem/1.45 var(--display);color:var(--teal-dark)}
+.about-quote{margin:18px 0 0;padding:22px 26px;border-left:5px solid var(--saffron);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--sun);font:400 1.2rem/1.45 var(--display);color:var(--teal-dark)}
 
 .timeline{list-style:none;margin:0 0 0 8px;padding:0;border-left:3px solid var(--cobalt)}
-.timeline-item{position:relative;padding:0 0 30px 32px}
+.timeline-item{position:relative;padding:0 0 34px 42px}
 .timeline-item:last-child{padding-bottom:0}
 .timeline-item::before{content:"";position:absolute;left:-12px;top:4px;width:21px;height:21px;border-radius:50%;background:var(--saffron);border:4px solid var(--chalk);box-shadow:0 0 0 2px var(--cobalt)}
 .timeline-year{display:block;font-variant-numeric:tabular-nums;font-weight:600;color:var(--cobalt);font-size:.95rem;margin-bottom:4px}
