@@ -146,8 +146,8 @@ main{overflow-x:clip}
 .about-text{display:grid;gap:26px;max-width:40rem;padding-top:6px}
 .about-greeting{font:600 .9rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt)}
 .about-lede{font:400 clamp(1.5rem,2.7vw,2.1rem)/1.32 var(--display);color:var(--teal)}
-.about-blocks{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.about-block{padding-top:16px;border-top:2px solid var(--line);font-size:1.025rem;line-height:1.7;color:var(--ink)}
+.about-blocks{display:grid;grid-template-columns:1fr;gap:22px}
+.about-block{padding-top:16px;border-top:2px solid var(--line);font-size:1.05rem;line-height:1.75;color:var(--ink);max-width:36rem}
 .about-quote{margin:4px 0 0;padding:22px 26px;border-left:5px solid var(--saffron);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--sun);font:400 1.2rem/1.45 var(--display);color:var(--teal-dark)}
 
 .timeline{list-style:none;margin:0 0 0 8px;padding:0;border-left:3px solid var(--cobalt)}
@@ -165,7 +165,7 @@ main{overflow-x:clip}
 .fact:nth-child(3){background:var(--sun)}
 .fact:nth-child(4){background:var(--mint)}
 .fact dd{margin:0;font:400 2.8rem/1 var(--display);color:var(--teal)}
-.fact dt{color:var(--ink);font-size:.95rem;line-height:1.4}
+.fact dt{color:var(--ink);font-size:1.05rem;font-weight:500;line-height:1.4}
 
 .research{margin:clamp(32px,5vw,64px) 0 clamp(56px,8vw,104px);background:var(--teal) url(/patterns/azulejo-on-dark.svg) 0 0/96px 96px;color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,60px);display:grid;gap:18px;justify-items:start}
 .research h2{color:#fff;max-width:24ch}
@@ -236,8 +236,10 @@ main{overflow-x:clip}
 .tool-button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--teal);display:grid;place-items:center}
 .tool-button:hover{background:var(--mint)}
 .tool-button[aria-pressed="true"]{background:var(--teal);color:#fff}
-.whatsapp-float{position:fixed;right:18px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:999px;background:var(--teal);color:#fff;font-weight:500;font-size:.95rem;box-shadow:0 10px 28px -8px rgba(10,55,57,.55)}
-.whatsapp-float:hover{background:var(--teal-dark)}
+.whatsapp-float{position:fixed;right:18px;bottom:20px;z-index:40;display:flex;align-items:center;gap:0;height:54px;padding:0 16px;border-radius:999px;background:var(--teal);color:#fff;font-weight:500;font-size:.95rem;box-shadow:0 10px 28px -8px rgba(10,55,57,.55)}
+.whatsapp-float span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .25s,opacity .2s,margin .25s}
+.whatsapp-float:hover,.whatsapp-float:focus-visible{background:var(--teal-dark);gap:10px}
+.whatsapp-float:hover span,.whatsapp-float:focus-visible span{max-width:11rem;opacity:1}
 
 /* ---------- Alto contraste ---------- */
 html.high-contrast .bento-card,html.high-contrast .fact,html.high-contrast .soon-note,html.high-contrast .empty-state,html.high-contrast .contact-card{border:2px solid #000}
@@ -265,14 +267,16 @@ html.high-contrast a:not(.button){text-decoration:underline}
   .footer-about{grid-column:span 2}
 }
 @media(max-width:600px){
+  .access-tools{flex-direction:row;right:82px;bottom:20px;gap:2px;padding:4px}
+  .tool-button{width:46px;height:46px}
+  .whatsapp-float{padding:0 16px}
+  .footer{padding-bottom:84px}
   .about-blocks{grid-template-columns:1fr}
   .container,.header-inner{width:calc(100% - 36px)}
   .brand-text small{display:none}
   .hero-chip-a{left:-10px;bottom:98px}
   .hero-chip-b{left:16px}
   .material-row{grid-template-columns:auto 1fr;gap:16px;padding:20px}
-  .whatsapp-float span{display:none}
-  .whatsapp-float{width:54px;padding:0;justify-content:center}
   .footer-top{grid-template-columns:1fr}
   .footer-about{grid-column:auto}
 }

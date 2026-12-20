@@ -26,6 +26,19 @@ const titles: Record<string, string> = {
   '/admin': `Área restrita | ${SITE}`
 }
 
+const descriptions: Record<string, string> = {
+  '/': 'Jogos, materiais e reflexões sobre educação inclusiva, Libras e educação de surdos, por Ana Claudia.',
+  '/sobre': 'Pedagoga, licenciada em Letras-Libras e Matemática e mestre em Educação Inclusiva. Conheça a trajetória de Ana Claudia.',
+  '/jogos': 'Atividades digitais para explorar conceitos e descobrir outras formas de aprender.',
+  '/materiais': 'Materiais pedagógicos para apoiar práticas de ensino e aprendizagem.',
+  '/novidades': 'Experiências, projetos e reflexões sobre educação inclusiva.',
+  '/contato': 'Fale com Ana Claudia sobre materiais, projetos e formação.'
+}
+
+function setMeta(selector: string, content: string) {
+  document.head.querySelector(selector)?.setAttribute('content', content)
+}
+
 function readPref(key: string) {
   try { return localStorage.getItem(key) === '1' } catch { return false }
 }
@@ -49,7 +62,12 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     setMenuOpen(false)
-    document.title = titles[location.pathname] ?? `Página não encontrada | ${SITE}`
+    const title = titles[location.pathname] ?? `Página não encontrada | ${SITE}`
+    const description = descriptions[location.pathname] ?? descriptions['/']
+    document.title = title
+    setMeta('meta[name="description"]', description)
+    setMeta('meta[property="og:title"]', title)
+    setMeta('meta[property="og:description"]', description)
   }, [location.pathname])
 
   useEffect(() => {
@@ -133,6 +151,6 @@ export default function App() {
       <button className="tool-button" onClick={toggleContrast} aria-pressed={contrast} aria-label="Ativar alto contraste" title="Alto contraste"><Contrast size={20}/></button>
     </div>
     <VLibras/>
-    <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp"><MessageCircle size={22}/><span>Vamos conversar</span></a>
+    <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp" title="Vamos conversar"><MessageCircle size={22}/><span>Vamos conversar</span></a>
   </div>
 }

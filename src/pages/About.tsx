@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { profile, education, facts } from '../content'
+import { profile, education, facts, lattes } from '../content'
 
 export default function About() {
   return <div className="container">
@@ -30,7 +30,7 @@ export default function About() {
     <section className="section-tight">
       <div className="section-heading">
         <h2>Formação acadêmica</h2>
-        <p>Registrada no Currículo Lattes, atualizado em 19 de dezembro de 2026.</p>
+        <p>Registrada no Currículo Lattes, atualizado em {lattes.updatedAt}.</p>
       </div>
       <ol className="timeline">
         {education.map(item => <li className="timeline-item" key={item.title}>
@@ -54,7 +54,7 @@ export default function About() {
     <section className="research">
       <h2>Matemática, Libras e tecnologias digitais na educação de surdos</h2>
       <p>O tema conecta a formação da professora a uma questão presente em sua atuação: ampliar as possibilidades de aprendizagem por meio de recursos, linguagens e estratégias inclusivas.</p>
-      <a className="button button-saffron" href="https://lattes.cnpq.br/5842005512482286" target="_blank" rel="noreferrer">Consultar o Currículo Lattes <ArrowUpRight size={18}/></a>
+      <a className="button button-saffron" href={lattes.url} target="_blank" rel="noreferrer">Consultar o Currículo Lattes <ArrowUpRight size={18}/></a>
     </section>
   </div>
 }

@@ -20,6 +20,12 @@ export const education = [
   { year: '2003–2006', title: 'Pedagogia', institution: 'Universidade Estadual Vale do Acaraú — UVA' }
 ]
 
+// Dados do Currículo Lattes. Ao atualizar o Lattes, revise a data abaixo e os números de `facts`.
+export const lattes = {
+  url: 'https://lattes.cnpq.br/5842005512482286',
+  updatedAt: '19 de dezembro de 2026'
+}
+
 export const facts = [
   { number: '06', label: 'especializações registradas no Lattes' },
   { number: '03', label: 'graduações concluídas' },
