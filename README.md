@@ -1,6 +1,6 @@
 # Educação em Movimento
 
-Projeto inicial profissional em React + TypeScript + Vite, com identidade editorial acadêmica, rotas, jogo de matemática baseado na atividade enviada e integração opcional com Supabase.
+Projeto inicial profissional em React + TypeScript + Vite, com identidade editorial acadêmica, rotas, páginas institucionais, widget VLibras e integração opcional com Supabase.
 
 ## Requisitos
 - Node.js 20+
@@ -29,14 +29,18 @@ npm run preview
 6. Nunca coloque `service_role` no frontend.
 7. Revise políticas RLS antes de publicar.
 
-O painel `/admin` exige login. O primeiro usuário autenticado pode entrar nesta versão-base; para produção, restrinja o acesso por tabela de administradores conforme indicado no SQL.
+O painel `/admin` exige login e confere no banco (função `is_admin`) se o usuário está em `admin_users`. Depois de criar o usuário em Authentication > Users, cadastre-o como administrador no SQL Editor:
+
+```sql
+insert into public.admin_users (user_id) select id from auth.users where email = 'EMAIL_DA_PROFESSORA';
+```
 
 ## Conteúdo que precisa ser substituído/completado
 - `public/images/ana-claudia.jpg`: retrato profissional autorizado.
 - Vídeos reais em Libras e legendas revisadas.
 - Textos e produtos aprovados pela professora.
 - Preços, links de pagamento e política de entrega.
-- Conteúdo da atividade de Português: o arquivo correspondente não está incluído nesta entrega, então não inventei perguntas.
+- Jogos: nenhum publicado por enquanto; a seção `/jogos` mostra um aviso de "em preparação".
 
 ## Acessibilidade
 - Navegação por teclado e foco visível.
@@ -44,11 +48,10 @@ O painel `/admin` exige login. O primeiro usuário autenticado pode entrar nesta
 - Respeita `prefers-reduced-motion`.
 - Feedback de jogo por texto e ícone, não apenas cor.
 - Vídeos precisam de legenda e versão em Libras revisada por pessoa fluente.
-- VLibras é opcional e não substitui vídeos em Libras nem revisão humana.
+- VLibras (widget oficial do governo federal) está integrado; ele não substitui vídeos em Libras nem revisão humana.
 
 ## Segurança e publicação
 Antes de publicar:
-- Troque o acesso provisório de admin por allowlist/roles no banco.
 - Configure domínio, HTTPS, políticas de privacidade e consentimento.
 - Não publique dados residenciais, documentos pessoais ou dados de estudantes.
 - Materiais pagos devem ficar em bucket privado e ser entregues por links assinados ou plataforma de checkout.

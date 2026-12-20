@@ -3,22 +3,27 @@ import { profile, education, facts } from '../content'
 
 export default function About() {
   return <div className="container">
-    <div className="page-head">
+    <header className="about-hero">
+      <span className="eyebrow">Sobre</span>
       <h1>Uma trajetória feita de aprendizagem</h1>
       <p>Educação, experiência e compromisso com diferentes caminhos para ensinar e aprender.</p>
-    </div>
+    </header>
 
-    <section className="about-lead">
+    <section className="about-lead" aria-labelledby="about-greeting">
       <div className="about-visual">
         <div className="about-tiles" aria-hidden="true"/>
         <div className="about-photo">
           <span className="photo-fallback" aria-hidden="true">AC</span>
-          <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia Furtado Rocha" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
+          <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
         </div>
       </div>
       <div className="about-text">
-        <h2>Olá, sou Ana Claudia.</h2>
-        <p>{profile.bio}</p>
+        <h2 id="about-greeting" className="about-greeting">Olá, sou Ana Claudia.</h2>
+        <p className="about-lede">{profile.bioLead}</p>
+        <div className="about-blocks">
+          {profile.bioParagraphs.map(p => <p className="about-block" key={p}>{p}</p>)}
+        </div>
+        <blockquote className="about-quote">{profile.bioQuote}</blockquote>
       </div>
     </section>
 

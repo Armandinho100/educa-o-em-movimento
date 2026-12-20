@@ -43,10 +43,6 @@ create table if not exists public.games (
   created_at timestamptz not null default now()
 );
 
-insert into public.games (title, description, route, category)
-values ('Jardim das Adições', 'Resolva as operações e descubra a cor correspondente a cada resultado.', '/jogos/jardim-das-adicoes', 'Matemática')
-on conflict (route) do nothing;
-
 alter table public.admin_users enable row level security;
 alter table public.posts enable row level security;
 alter table public.materials enable row level security;
@@ -59,23 +55,31 @@ as $$
   select exists (select 1 from public.admin_users where user_id = auth.uid());
 $$;
 
+drop policy if exists "published posts are public" on public.posts;
 create policy "published posts are public" on public.posts
 for select using (status = 'published' or public.is_admin());
+drop policy if exists "admins manage posts" on public.posts;
 create policy "admins manage posts" on public.posts
 for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "published materials are public" on public.materials;
 create policy "published materials are public" on public.materials
 for select using (status = 'published' or public.is_admin());
+drop policy if exists "admins manage materials" on public.materials;
 create policy "admins manage materials" on public.materials
 for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "published games are public" on public.games;
 create policy "published games are public" on public.games
 for select using (status = 'published' or public.is_admin());
+drop policy if exists "admins manage games" on public.games;
 create policy "admins manage games" on public.games
 for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "admins can see own admin row" on public.admin_users;
 create policy "admins can see own admin row" on public.admin_users
 for select using (user_id = auth.uid());
+drop policy if exists "admin list managed outside client" on public.admin_users;
 create policy "admin list managed outside client" on public.admin_users
 for all using (false) with check (false);
 

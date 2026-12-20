@@ -9,7 +9,7 @@ import Materials from './pages/Materials'
 import Journal from './pages/Journal'
 import Contact from './pages/Contact'
 import Admin from './pages/Admin'
-import GardenGame from './pages/GardenGame'
+import VLibras from './components/VLibras'
 
 const nav = [
   ['Sobre', '/sobre'], ['Jogos', '/jogos'], ['Materiais', '/materiais'], ['Caderno', '/novidades'], ['Contato', '/contato']
@@ -17,10 +17,9 @@ const nav = [
 
 const SITE = 'Educação em Movimento'
 const titles: Record<string, string> = {
-  '/': `${SITE} | Ana Claudia Furtado Rocha`,
+  '/': `${SITE} | Ana Claudia`,
   '/sobre': `Sobre a professora | ${SITE}`,
   '/jogos': `Jogos e experiências | ${SITE}`,
-  '/jogos/jardim-das-adicoes': `Jardim das Adições | ${SITE}`,
   '/materiais': `Materiais pedagógicos | ${SITE}`,
   '/novidades': `Caderno de novidades | ${SITE}`,
   '/contato': `Contato | ${SITE}`,
@@ -37,7 +36,7 @@ function savePref(key: string, value: boolean) {
 function Brand({ footer = false }: { footer?: boolean }) {
   return <Link to="/" className={footer ? 'brand brand-footer' : 'brand'} aria-label="Educação em Movimento, página inicial">
     <span className="brand-mark" aria-hidden="true"/>
-    <span className="brand-text"><strong>Educação em Movimento</strong><small>Ana Claudia Furtado Rocha</small></span>
+    <span className="brand-text"><strong>Educação em Movimento</strong><small>Ana Claudia</small></span>
   </Link>
 }
 
@@ -70,7 +69,7 @@ export default function App() {
   }
 
   const phone = profile.whatsapp.replace(/\D/g, '')
-  const showCta = !['/admin', '/contato', '/jogos/jardim-das-adicoes'].includes(location.pathname)
+  const showCta = !['/admin', '/contato'].includes(location.pathname)
 
   return <div className="app">
     <a className="skip-link" href="#main">Pular para o conteúdo</a>
@@ -92,7 +91,6 @@ export default function App() {
         <Route path="/" element={<Home/>}/>
         <Route path="/sobre" element={<About/>}/>
         <Route path="/jogos" element={<Games/>}/>
-        <Route path="/jogos/jardim-das-adicoes" element={<GardenGame/>}/>
         <Route path="/materiais" element={<Materials/>}/>
         <Route path="/novidades" element={<Journal/>}/>
         <Route path="/contato" element={<Contact/>}/>
@@ -127,13 +125,14 @@ export default function App() {
         <div className="footer-links"><h3>Navegar</h3>{nav.map(([l, p]) => <Link key={p} to={p}>{l}</Link>)}</div>
         <div className="footer-links"><h3>Acompanhe</h3><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14}/></a><Link to="/contato">Fale com a professora</Link></div>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} Ana Claudia Furtado Rocha</span><Link to="/admin">Área administrativa</Link></div>
+      <div className="container footer-bottom"><span>© {new Date().getFullYear()} Ana Claudia</span><Link to="/admin">Área administrativa</Link></div>
     </footer>
 
     <div className="access-tools" role="group" aria-label="Ferramentas de acessibilidade">
       <button className="tool-button" onClick={toggleLargeText} aria-pressed={largeText} aria-label="Aumentar o tamanho do texto" title="Aumentar o texto"><Type size={20}/></button>
       <button className="tool-button" onClick={toggleContrast} aria-pressed={contrast} aria-label="Ativar alto contraste" title="Alto contraste"><Contrast size={20}/></button>
     </div>
+    <VLibras/>
     <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp"><MessageCircle size={22}/><span>Vamos conversar</span></a>
   </div>
 }

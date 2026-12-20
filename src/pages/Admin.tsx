@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react'
+import { FormEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase, hasSupabase } from '../lib/supabase'
 import { LockKeyhole, LogOut, PlusCircle } from 'lucide-react'
@@ -7,15 +7,41 @@ export default function Admin() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [session, setSession] = useState(false)
+  const [loading, setLoading] = useState(hasSupabase)
   const [message, setMessage] = useState('')
+
+  // Confere no banco se o usuário logado está em admin_users (função is_admin do schema.sql).
+  async function checkAdmin(): Promise<boolean> {
+    if (!supabase) return false
+    const { data, error } = await supabase.rpc('is_admin')
+    return !error && data === true
+  }
+
+  // Restaura a sessão ao recarregar a página.
+  useEffect(() => {
+    if (!supabase) return
+    let active = true
+    ;(async () => {
+      const { data } = await supabase.auth.getSession()
+      if (data.session && await checkAdmin() && active) setSession(true)
+      if (active) setLoading(false)
+    })()
+    return () => { active = false }
+  }, [])
 
   async function login(e: FormEvent) {
     e.preventDefault()
     if (!supabase) { setMessage('Configure as variáveis do Supabase no arquivo .env antes de entrar.'); return }
+    setMessage('')
     const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) { setMessage(error.message); return }
+    if (error) { setMessage('E-mail ou senha incorretos.'); return }
+    if (!(await checkAdmin())) {
+      await supabase.auth.signOut()
+      setMessage('Este usuário não tem permissão de administração.')
+      return
+    }
+    setPassword('')
     setSession(true)
-    setMessage('Login realizado.')
   }
   async function logout() { await supabase?.auth.signOut(); setSession(false) }
 
@@ -24,7 +50,7 @@ export default function Admin() {
       <h1>Painel da professora</h1>
       <p>Gerencie publicações, materiais e jogos do Educação em Movimento.</p>
     </div>
-    {!session
+    {loading ? <p role="status">Carregando…</p> : !session
       ? <form className="admin-login" onSubmit={login}>
           <LockKeyhole size={28}/>
           <h2>Acesso administrativo</h2>

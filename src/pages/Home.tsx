@@ -2,29 +2,22 @@ import { ArrowUpRight, BookOpen, FileText, Gamepad2, GraduationCap, MapPin } fro
 import { Link } from 'react-router-dom'
 import SectionHeading from '../components/SectionHeading'
 
-const swatches: [string, string][] = [
-  ['#8b5a35', 'Menor que 500'],
-  ['#c94743', 'Igual a 500'],
-  ['#743b42', 'Igual a 600'],
-  ['#e58a35', 'Maior que 600']
-]
-
 export default function Home() {
   return <>
     <section className="container hero">
       <div className="hero-copy">
         <h1>Aprender é abrir caminhos para todos.</h1>
-        <p className="hero-intro">Jogos, materiais e reflexões sobre educação inclusiva, Libras e educação de surdos, criados pela professora Ana Claudia Furtado Rocha.</p>
+        <p className="hero-intro">Jogos, materiais e reflexões sobre educação inclusiva, Libras e educação de surdos, criados pela professora Ana Claudia.</p>
         <div className="hero-actions">
           <Link to="/sobre" className="button button-primary">Conhecer a professora</Link>
-          <Link to="/jogos/jardim-das-adicoes" className="button button-outline">Jogar o Jardim das Adições</Link>
+          <Link to="/materiais" className="button button-outline">Ver os materiais</Link>
         </div>
       </div>
       <div className="hero-visual">
         <div className="hero-tiles" aria-hidden="true"/>
         <div className="hero-photo">
           <span className="photo-fallback" aria-hidden="true">AC</span>
-          <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia Furtado Rocha, professora" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
+          <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia, professora" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
         </div>
         <div className="hero-chip hero-chip-a"><GraduationCap size={18}/> Mestre em Educação Inclusiva</div>
         <div className="hero-chip hero-chip-b"><MapPin size={18}/> São Luís, Maranhão</div>
@@ -40,10 +33,10 @@ export default function Home() {
           <Gamepad2 size={32}/>
           <div>
             <h3>Jogos e atividades interativas</h3>
-            <p>Atividades digitais para praticar matemática e outros conteúdos, com dicas e retorno na hora.</p>
+            <p>Atividades digitais para praticar e explorar conteúdos de outras formas. Novidades em breve.</p>
           </div>
           <span className="card-go" aria-hidden="true"><ArrowUpRight size={22}/></span>
-          <span className="card-label">Ver os jogos</span>
+          <span className="card-label">Conhecer o espaço</span>
         </Link>
         <Link to="/materiais" className="bento-card bento-materials">
           <FileText size={28}/>
@@ -70,24 +63,11 @@ export default function Home() {
       <div className="container quote-inner">
         <blockquote>“Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.”</blockquote>
         <div className="quote-foot">
-          <p><strong>Ana Claudia Furtado Rocha</strong><br/>Pedagoga, licenciada em Letras-Libras e Matemática</p>
+          <p><strong>Ana Claudia</strong><br/>Pedagoga, licenciada em Letras-Libras e Matemática</p>
           <Link to="/sobre" className="button button-saffron">Ler a trajetória</Link>
         </div>
       </div>
     </section>
 
-    <section className="section container teaser">
-      <div className="teaser-copy">
-        <h2>Comece pelo Jardim das Adições</h2>
-        <p>Resolva cada soma e escolha a categoria de cor que corresponde ao resultado. A atividade funciona no celular e no computador, e cada operação tem uma dica.</p>
-        <Link className="button button-primary" to="/jogos/jardim-das-adicoes">Jogar agora</Link>
-      </div>
-      <div className="teaser-card" aria-hidden="true">
-        <div className="teaser-equation">250 + 350</div>
-        <div className="swatch-grid">
-          {swatches.map(([color, label]) => <div className="swatch" key={label}><i style={{ background: color }}/>{label}</div>)}
-        </div>
-      </div>
-    </section>
   </>
 }
