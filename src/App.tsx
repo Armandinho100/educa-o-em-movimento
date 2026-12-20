@@ -15,16 +15,47 @@ const nav = [
   ['Sobre', '/sobre'], ['Jogos', '/jogos'], ['Materiais', '/materiais'], ['Caderno', '/novidades'], ['Contato', '/contato']
 ]
 
+const SITE = 'Educação em Movimento'
+const titles: Record<string, string> = {
+  '/': `${SITE} | Ana Claudia Furtado Rocha`,
+  '/sobre': `Sobre a professora | ${SITE}`,
+  '/jogos': `Jogos e experiências | ${SITE}`,
+  '/jogos/jardim-das-adicoes': `Jardim das Adições | ${SITE}`,
+  '/materiais': `Materiais pedagógicos | ${SITE}`,
+  '/novidades': `Caderno de novidades | ${SITE}`,
+  '/contato': `Contato | ${SITE}`,
+  '/admin': `Área restrita | ${SITE}`
+}
+
+function readPref(key: string) {
+  try { return localStorage.getItem(key) === '1' } catch { return false }
+}
+function savePref(key: string, value: boolean) {
+  try { localStorage.setItem(key, value ? '1' : '0') } catch { /* ignora */ }
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [largeText, setLargeText] = useState(false)
-  const [contrast, setContrast] = useState(false)
+  const [largeText, setLargeText] = useState(() => readPref('em-large-text'))
+  const [contrast, setContrast] = useState(() => readPref('em-contrast'))
   const location = useLocation()
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     setMenuOpen(false)
+    document.title = titles[location.pathname] ?? `Página não encontrada | ${SITE}`
   }, [location.pathname])
+
+  function toggleLargeText() {
+    const next = !largeText
+    setLargeText(next)
+    savePref('em-large-text', next)
+  }
+  function toggleContrast() {
+    const next = !contrast
+    setContrast(next)
+    savePref('em-contrast', next)
+  }
 
   const phone = profile.whatsapp.replace(/\D/g, '')
   return <div className={`${largeText ? 'large-text ' : ''}${contrast ? 'high-contrast' : ''}`}>
@@ -38,7 +69,7 @@ export default function App() {
       </button>
       <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Navegação principal">
         {nav.map(([label, path]) => <NavLink key={path} to={path} className={({isActive}) => isActive ? 'active' : ''}>{label}</NavLink>)}
-        <Link to="/materiais" className="nav-cta">Explorar materiais <ArrowUp size={14}/></Link>
+        <Link to="/contato" className="nav-cta">Fale comigo <ArrowUp size={14}/></Link>
       </nav>
     </header>
 
@@ -52,7 +83,14 @@ export default function App() {
         <Route path="/novidades" element={<Journal/>}/>
         <Route path="/contato" element={<Contact/>}/>
         <Route path="/admin" element={<Admin/>}/>
-        <Route path="*" element={<div className="container section"><p>Esta página não foi encontrada.</p><Link className="text-link" to="/">Voltar ao início <ArrowRight size={16}/></Link></div>}/>
+        <Route path="*" element={
+          <div className="container page-shell not-found">
+            <span className="eyebrow">ERRO 404</span>
+            <h1>Esta página<br/><em>não foi encontrada.</em></h1>
+            <p>O endereço pode ter mudado ou não existe mais. Volte ao início para continuar navegando.</p>
+            <Link className="button button-dark" to="/">Voltar ao início <ArrowRight size={16}/></Link>
+          </div>
+        }/>
       </Routes>
     </main>
 
@@ -65,10 +103,10 @@ export default function App() {
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Ana Claudia Furtado Rocha</span><span>Educação, acessibilidade e partilha.</span><Link to="/admin">Área administrativa</Link></div>
     </footer>
 
-    <div className="access-tools" aria-label="Ferramentas de acessibilidade">
-      <button className="tool-button" onClick={() => setLargeText(!largeText)} aria-pressed={largeText} title="Aumentar texto"><Type size={18}/></button>
-      <button className="tool-button" onClick={() => setContrast(!contrast)} aria-pressed={contrast} title="Alto contraste"><Contrast size={18}/></button>
-      <a className="tool-button" href="#main" title="Ir para o conteúdo"><Accessibility size={18}/></a>
+    <div className="access-tools" role="group" aria-label="Ferramentas de acessibilidade">
+      <button className="tool-button" onClick={toggleLargeText} aria-pressed={largeText} aria-label="Aumentar texto" title="Aumentar texto"><Type size={18}/></button>
+      <button className="tool-button" onClick={toggleContrast} aria-pressed={contrast} aria-label="Alto contraste" title="Alto contraste"><Contrast size={18}/></button>
+      <a className="tool-button" href="#main" aria-label="Ir para o conteúdo" title="Ir para o conteúdo"><Accessibility size={18}/></a>
     </div>
     <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp"><MessageCircle size={20}/><span>Vamos conversar</span></a>
   </div>
