@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowRight, ArrowUp, Menu, MessageCircle, X, Accessibility, Type, Contrast } from 'lucide-react'
+import { ArrowUpRight, Contrast, Instagram, Menu, MessageCircle, Type, X } from 'lucide-react'
 import { profile } from './content'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -34,6 +34,13 @@ function savePref(key: string, value: boolean) {
   try { localStorage.setItem(key, value ? '1' : '0') } catch { /* ignora */ }
 }
 
+function Brand({ footer = false }: { footer?: boolean }) {
+  return <Link to="/" className={footer ? 'brand brand-footer' : 'brand'} aria-label="Educação em Movimento, página inicial">
+    <span className="brand-mark" aria-hidden="true"/>
+    <span className="brand-text"><strong>Educação em Movimento</strong><small>Ana Claudia Furtado Rocha</small></span>
+  </Link>
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [largeText, setLargeText] = useState(() => readPref('em-large-text'))
@@ -45,6 +52,11 @@ export default function App() {
     setMenuOpen(false)
     document.title = titles[location.pathname] ?? `Página não encontrada | ${SITE}`
   }, [location.pathname])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('large-text', largeText)
+    document.documentElement.classList.toggle('high-contrast', contrast)
+  }, [largeText, contrast])
 
   function toggleLargeText() {
     const next = !largeText
@@ -58,19 +70,21 @@ export default function App() {
   }
 
   const phone = profile.whatsapp.replace(/\D/g, '')
-  return <div className={`${largeText ? 'large-text ' : ''}${contrast ? 'high-contrast' : ''}`}>
+  const showCta = !['/admin', '/contato', '/jogos/jardim-das-adicoes'].includes(location.pathname)
+
+  return <div className="app">
     <a className="skip-link" href="#main">Pular para o conteúdo</a>
     <header className="site-header">
-      <Link to="/" className="brand" aria-label="Educação em Movimento — início">
-        <span className="brand-mark">em.</span><span className="brand-name">educação<br/><i>em movimento</i></span>
-      </Link>
-      <button className="mobile-toggle icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen}>
-        {menuOpen ? <X/> : <Menu/>}
-      </button>
-      <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Navegação principal">
-        {nav.map(([label, path]) => <NavLink key={path} to={path} className={({isActive}) => isActive ? 'active' : ''}>{label}</NavLink>)}
-        <Link to="/contato" className="nav-cta">Fale comigo <ArrowUp size={14}/></Link>
-      </nav>
+      <div className="header-inner">
+        <Brand/>
+        <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen}>
+          {menuOpen ? <X/> : <Menu/>}
+        </button>
+        <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Navegação principal">
+          {nav.map(([label, path]) => <NavLink key={path} to={path} className={({isActive}) => isActive ? 'active' : ''}>{label}</NavLink>)}
+          <Link to="/contato" className="button button-primary nav-cta">Fale comigo</Link>
+        </nav>
+      </div>
     </header>
 
     <main id="main">
@@ -84,30 +98,42 @@ export default function App() {
         <Route path="/contato" element={<Contact/>}/>
         <Route path="/admin" element={<Admin/>}/>
         <Route path="*" element={
-          <div className="container page-shell not-found">
-            <span className="eyebrow">ERRO 404</span>
-            <h1>Esta página<br/><em>não foi encontrada.</em></h1>
+          <div className="container page-head not-found">
+            <h1>Esta página não foi encontrada.</h1>
             <p>O endereço pode ter mudado ou não existe mais. Volte ao início para continuar navegando.</p>
-            <Link className="button button-dark" to="/">Voltar ao início <ArrowRight size={16}/></Link>
+            <Link className="button button-primary" to="/">Voltar ao início</Link>
           </div>
         }/>
       </Routes>
+
+      {showCta && <section className="container cta-wrap" aria-labelledby="cta-title">
+        <div className="cta-band">
+          <h2 id="cta-title">Quer conversar sobre materiais, projetos ou formação?</h2>
+          <div className="cta-actions">
+            <a className="button button-dark" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Chamar no WhatsApp</a>
+            <a className="button button-ghost" href={profile.instagram} target="_blank" rel="noreferrer"><Instagram size={18}/> Ver o Instagram</a>
+          </div>
+        </div>
+      </section>}
     </main>
 
     <footer className="footer">
-      <div className="footer-top">
-        <div><div className="brand footer-brand"><span className="brand-mark">em.</span><span className="brand-name">educação<br/><i>em movimento</i></span></div><p>Aprendizagem, Libras e inclusão em movimento.</p></div>
-        <div className="footer-links"><span className="eyebrow">NAVEGAR</span>{nav.map(([l,p])=><Link key={p} to={p}>{l}</Link>)}</div>
-        <div className="footer-links"><span className="eyebrow">ACOMPANHE</span><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUp size={13}/></a><Link to="/contato">Fale com a professora</Link></div>
+      <div className="tile-strip" aria-hidden="true"/>
+      <div className="container footer-top">
+        <div className="footer-about">
+          <Brand footer/>
+          <p>Educação inclusiva, Libras e aprendizagem para todos, em São Luís, Maranhão.</p>
+        </div>
+        <div className="footer-links"><h3>Navegar</h3>{nav.map(([l, p]) => <Link key={p} to={p}>{l}</Link>)}</div>
+        <div className="footer-links"><h3>Acompanhe</h3><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14}/></a><Link to="/contato">Fale com a professora</Link></div>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Ana Claudia Furtado Rocha</span><span>Educação, acessibilidade e partilha.</span><Link to="/admin">Área administrativa</Link></div>
+      <div className="container footer-bottom"><span>© {new Date().getFullYear()} Ana Claudia Furtado Rocha</span><Link to="/admin">Área administrativa</Link></div>
     </footer>
 
     <div className="access-tools" role="group" aria-label="Ferramentas de acessibilidade">
-      <button className="tool-button" onClick={toggleLargeText} aria-pressed={largeText} aria-label="Aumentar texto" title="Aumentar texto"><Type size={18}/></button>
-      <button className="tool-button" onClick={toggleContrast} aria-pressed={contrast} aria-label="Alto contraste" title="Alto contraste"><Contrast size={18}/></button>
-      <a className="tool-button" href="#main" aria-label="Ir para o conteúdo" title="Ir para o conteúdo"><Accessibility size={18}/></a>
+      <button className="tool-button" onClick={toggleLargeText} aria-pressed={largeText} aria-label="Aumentar o tamanho do texto" title="Aumentar o texto"><Type size={20}/></button>
+      <button className="tool-button" onClick={toggleContrast} aria-pressed={contrast} aria-label="Ativar alto contraste" title="Alto contraste"><Contrast size={20}/></button>
     </div>
-    <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp"><MessageCircle size={20}/><span>Vamos conversar</span></a>
+    <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp"><MessageCircle size={22}/><span>Vamos conversar</span></a>
   </div>
 }

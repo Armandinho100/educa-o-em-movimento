@@ -1,51 +1,93 @@
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowUpRight, BookOpen, FileText, Gamepad2, GraduationCap, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SectionHeading from '../components/SectionHeading'
 
+const swatches: [string, string][] = [
+  ['#8b5a35', 'Menor que 500'],
+  ['#c94743', 'Igual a 500'],
+  ['#743b42', 'Igual a 600'],
+  ['#e58a35', 'Maior que 600']
+]
+
 export default function Home() {
   return <>
-    <section className="hero container">
+    <section className="container hero">
       <div className="hero-copy">
-        <p className="eyebrow"><span className="eyebrow-line"/> EDUCAÇÃO · LIBRAS · INCLUSÃO</p>
-        <h1>Aprender é abrir<br/>caminhos <em>para todos.</em></h1>
-        <p className="hero-intro">Um espaço de troca, pesquisa e experiências de aprendizagem construído a partir da educação inclusiva e da educação de surdos.</p>
-        <div className="hero-actions"><Link to="/sobre" className="button button-dark">Conheça a professora <ArrowRight size={17}/></Link><Link to="/jogos" className="button button-text">Explorar experiências <ArrowDown size={16}/></Link></div>
-        <div className="hero-note"><span className="note-dot"/> UM ESPAÇO DE ANA CLAUDIA FURTADO ROCHA</div>
+        <h1>Aprender é abrir caminhos para todos.</h1>
+        <p className="hero-intro">Jogos, materiais e reflexões sobre educação inclusiva, Libras e educação de surdos, criados pela professora Ana Claudia Furtado Rocha.</p>
+        <div className="hero-actions">
+          <Link to="/sobre" className="button button-primary">Conhecer a professora</Link>
+          <Link to="/jogos/jardim-das-adicoes" className="button button-outline">Jogar o Jardim das Adições</Link>
+        </div>
       </div>
       <div className="hero-visual">
-        <div className="portrait-frame">
-          <img src="/images/ana-claudia.jpg" alt="Retrato profissional de Ana Claudia Furtado Rocha" onError={e => { (e.currentTarget as HTMLImageElement).style.display='none' }}/>
-          <div className="portrait-placeholder"><span>AC</span><small>Retrato da professora</small><small>Adicionar imagem em public/images/ana-claudia.jpg</small></div>
+        <div className="hero-tiles" aria-hidden="true"/>
+        <div className="hero-photo">
+          <span className="photo-fallback" aria-hidden="true">AC</span>
+          <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia Furtado Rocha, professora" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
         </div>
-        <div className="portrait-caption"><span>01 / 06</span><span>Ensino que acolhe<br/>e transforma.</span></div>
-        <div className="vertical-note">EDUCAÇÃO EM MOVIMENTO · SÃO LUÍS, MA</div>
+        <div className="hero-chip hero-chip-a"><GraduationCap size={18}/> Mestre em Educação Inclusiva</div>
+        <div className="hero-chip hero-chip-b"><MapPin size={18}/> São Luís, Maranhão</div>
       </div>
-      <a href="#manifesto" className="scroll-cue"><span>ROLE PARA DESCOBRIR</span><ArrowDown size={15}/></a>
     </section>
 
-    <section id="manifesto" className="manifesto-section">
-      <div className="container manifesto-grid">
-        <div className="manifesto-label">UMA IDEIA QUE NOS MOVE <span>01</span></div>
-        <p>O conhecimento ganha força quando encontra <em>diferentes formas</em> de ser vivido, compreendido e compartilhado.</p>
-      </div>
-    </section>
+    <div className="tile-strip" aria-hidden="true"/>
 
     <section className="section container">
-      <SectionHeading index="02" kicker="O ESPAÇO" title="Educação que se compartilha." description="Aqui, a experiência da sala de aula encontra a pesquisa, os recursos digitais e novas possibilidades de aprender."/>
-      <div className="feature-grid">
-        <Link to="/jogos" className="feature feature-large"><span className="feature-number">01 / EXPERIÊNCIAS</span><div><span className="feature-icon">↗</span><h3>Jogos e<br/>aprendizagens</h3><p>Atividades interativas pensadas para explorar, experimentar e aprender.</p></div><span className="feature-bottom">EXPLORAR JOGOS <ArrowRight size={15}/></span></Link>
-        <Link to="/materiais" className="feature feature-light"><span className="feature-number">02 / RECURSOS</span><div><span className="feature-icon">＋</span><h3>Materiais<br/>pedagógicos</h3><p>Propostas e recursos para apoiar o cotidiano de quem ensina e aprende.</p></div><span className="feature-bottom">VER MATERIAIS <ArrowRight size={15}/></span></Link>
-        <Link to="/novidades" className="feature feature-paper"><span className="feature-number">03 / CADERNO</span><div><span className="feature-icon">✳</span><h3>Ideias em<br/>movimento</h3><p>Reflexões, projetos, experiências e novidades da professora.</p></div><span className="feature-bottom">LER CADERNO <ArrowRight size={15}/></span></Link>
+      <SectionHeading title="Um espaço para ensinar e aprender de outras formas" description="A experiência da sala de aula se encontra com a pesquisa e com os recursos digitais."/>
+      <div className="bento">
+        <Link to="/jogos" className="bento-card bento-games">
+          <Gamepad2 size={32}/>
+          <div>
+            <h3>Jogos e atividades interativas</h3>
+            <p>Atividades digitais para praticar matemática e outros conteúdos, com dicas e retorno na hora.</p>
+          </div>
+          <span className="card-go" aria-hidden="true"><ArrowUpRight size={22}/></span>
+          <span className="card-label">Ver os jogos</span>
+        </Link>
+        <Link to="/materiais" className="bento-card bento-materials">
+          <FileText size={28}/>
+          <div>
+            <h3>Materiais pedagógicos</h3>
+            <p>Recursos para apoiar quem ensina e quem aprende, com versões gratuitas.</p>
+          </div>
+          <span className="card-go" aria-hidden="true"><ArrowUpRight size={20}/></span>
+          <span className="card-label">Ver os materiais</span>
+        </Link>
+        <Link to="/novidades" className="bento-card bento-journal">
+          <BookOpen size={28}/>
+          <div>
+            <h3>Caderno de novidades</h3>
+            <p>Reflexões, projetos e experiências da sala de aula.</p>
+          </div>
+          <span className="card-go" aria-hidden="true"><ArrowUpRight size={20}/></span>
+          <span className="card-label">Ler o caderno</span>
+        </Link>
       </div>
     </section>
 
-    <section className="quote-section">
-      <div className="container quote-grid"><span className="eyebrow">A PROFESSORA</span><blockquote>“Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.”</blockquote><Link to="/sobre" className="text-link">Leia sobre minha trajetória <ArrowRight size={16}/></Link></div>
+    <section className="quote-band">
+      <div className="container quote-inner">
+        <blockquote>“Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.”</blockquote>
+        <div className="quote-foot">
+          <p><strong>Ana Claudia Furtado Rocha</strong><br/>Pedagoga, licenciada em Letras-Libras e Matemática</p>
+          <Link to="/sobre" className="button button-saffron">Ler a trajetória</Link>
+        </div>
+      </div>
     </section>
 
-    <section className="section container">
-      <SectionHeading index="04" kicker="PRIMEIRA EXPERIÊNCIA" title="Um jardim de possibilidades." description="A atividade de adição enviada pela professora ganha uma versão digital, com desafios, orientação e retorno visual." link="/jogos/jardim-das-adicoes" linkLabel="Experimentar o jogo"/>
-      <div className="game-teaser"><div className="game-art"><div className="sun-shape"/><div className="flower-shape">✿</div><span>MATEMÁTICA · ADIÇÃO</span></div><div className="game-teaser-copy"><span className="eyebrow">JOGO 001</span><h3>Jardim das<br/><em>Adições</em></h3><p>Resolva as operações e descubra a cor correspondente a cada resultado. Uma atividade inspirada no material pedagógico original.</p><Link className="button button-dark" to="/jogos/jardim-das-adicoes">Começar atividade <ArrowRight size={16}/></Link></div></div>
+    <section className="section container teaser">
+      <div className="teaser-copy">
+        <h2>Comece pelo Jardim das Adições</h2>
+        <p>Resolva cada soma e escolha a categoria de cor que corresponde ao resultado. A atividade funciona no celular e no computador, e cada operação tem uma dica.</p>
+        <Link className="button button-primary" to="/jogos/jardim-das-adicoes">Jogar agora</Link>
+      </div>
+      <div className="teaser-card" aria-hidden="true">
+        <div className="teaser-equation">250 + 350</div>
+        <div className="swatch-grid">
+          {swatches.map(([color, label]) => <div className="swatch" key={label}><i style={{ background: color }}/>{label}</div>)}
+        </div>
+      </div>
     </section>
   </>
 }
