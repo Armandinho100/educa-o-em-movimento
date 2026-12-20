@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SectionHeading from '../components/SectionHeading'
-import { profile } from '../content'
 
 export default function Home() {
   return <>

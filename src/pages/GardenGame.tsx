@@ -18,7 +18,6 @@ export default function GardenGame(){
  const [checked,setChecked]=useState(false)
  const [showHint,setShowHint]=useState(false)
  const [showSteps,setShowSteps]=useState<number|null>(null)
- const [name,setName]=useState('')
  const items=useMemo(()=>problems,[ ])
  const complete=items.every(p=>answers[p.id])
  const correct=items.filter(p=>answers[p.id]===categoryFor(p.answer)).length

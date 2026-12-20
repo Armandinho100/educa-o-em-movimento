@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowDown, ArrowRight, ArrowUp, BookOpen, Instagram, Menu, MessageCircle, X, Accessibility, Type, Contrast } from 'lucide-react'
+import { ArrowRight, ArrowUp, Menu, MessageCircle, X, Accessibility, Type, Contrast } from 'lucide-react'
 import { profile } from './content'
 import Home from './pages/Home'
 import About from './pages/About'
