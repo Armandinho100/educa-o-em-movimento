@@ -1,0 +1,635 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  images/
+    README.txt
+src/
+  components/
+    SectionHeading.tsx
+  lib/
+    supabase.ts
+  pages/
+    About.tsx
+    Admin.tsx
+    Contact.tsx
+    Games.tsx
+    GardenGame.tsx
+    Home.tsx
+    Journal.tsx
+    Materials.tsx
+  App.tsx
+  content.ts
+  main.tsx
+  styles.css
+supabase/
+  schema.sql
+.env.example
+index.html
+package.json
+README.md
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/images/README.txt">
+Coloque aqui a foto profissional autorizada da professora e nomeie o arquivo como ana-claudia.jpg.
+</file>
+
+<file path="src/components/SectionHeading.tsx">
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+type Props = { index: string; kicker: string; title: string; description?: string; link?: string; linkLabel?: string }
+export default function SectionHeading({index,kicker,title,description,link,linkLabel='Ver tudo'}:Props) {
+  return <div className="section-heading">
+    <div className="section-index">{index} <span>—</span> {kicker}</div>
+    <div className="section-heading-main"><h2>{title}</h2>{description && <p>{description}</p>}{link && <Link className="text-link" to={link}>{linkLabel}<ArrowRight size={16}/></Link>}</div>
+  </div>
+}
+</file>
+
+<file path="src/lib/supabase.ts">
+import { createClient } from '@supabase/supabase-js'
+
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+
+export const hasSupabase = Boolean(url && key && !url.includes('SEU-PROJETO'))
+export const supabase = hasSupabase ? createClient(url!, key!) : null
+</file>
+
+<file path="src/pages/About.tsx">
+import { ArrowUpRight } from 'lucide-react'
+import { profile, education, facts } from '../content'
+
+export default function About() {
+  return <div className="container page-shell">
+    <div className="page-intro"><span className="eyebrow">01 — SOBRE A PROFESSORA</span><h1>Uma trajetória feita<br/>de <em>aprendizagem.</em></h1><p>Educação, experiência e compromisso com diferentes caminhos para ensinar e aprender.</p></div>
+    <div className="about-lead"><div className="about-photo"><img src="/images/ana-claudia.jpg" alt="Ana Claudia Furtado Rocha" onError={e => {(e.currentTarget as HTMLImageElement).style.display='none'}}/><span>Adicionar retrato autorizado</span></div><div className="about-text"><span className="eyebrow">UM POUCO SOBRE MIM</span><h2>Olá, sou Ana Claudia.</h2><p>{profile.bio}</p><p className="about-signature">Ana Claudia Furtado Rocha</p></div></div>
+    <section className="section">
+      <div className="section-heading"><div className="section-index">02 — FORMAÇÃO</div><div className="section-heading-main"><h2>Conhecimento em construção.</h2><p>Formação acadêmica registrada no Currículo Lattes, atualizado em 19 de dezembro de 2026.</p></div></div>
+      <div className="timeline">{education.map((item,i)=><div className="timeline-item" key={item.title}><span>{item.year}</span><div><h3>{item.title}</h3><p>{item.institution}</p></div><span className="timeline-no">0{i+1}</span></div>)}</div>
+    </section>
+    <section className="facts-band"><div className="eyebrow">PERCURSO ACADÊMICO</div><div className="facts-grid">{facts.map(f=><div key={f.label}><strong>{f.number}</strong><span>{f.label}</span></div>)}</div><small>Indicadores extraídos dos registros do Currículo Lattes. Não representam avaliação de qualidade.</small></section>
+    <section className="section research-block"><span className="eyebrow">PESQUISA</span><h2>Matemática, Libras e tecnologias digitais na educação de surdos.</h2><p>{profile.research}</p><p>O tema conecta a formação acadêmica da professora a uma questão presente em sua atuação educacional: ampliar possibilidades de aprendizagem por meio de recursos, linguagens e estratégias inclusivas.</p><a className="text-link" href="https://lattes.cnpq.br/5842005512482286" target="_blank" rel="noreferrer">Consultar Currículo Lattes <ArrowUpRight size={16}/></a></section>
+  </div>
+}
+</file>
+
+<file path="src/pages/Admin.tsx">
+import { FormEvent, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { supabase, hasSupabase } from '../lib/supabase'
+import { LockKeyhole, LogOut, PlusCircle } from 'lucide-react'
+
+export default function Admin(){
+ const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [session,setSession]=useState(false);const [message,setMessage]=useState('')
+ async function login(e:FormEvent){e.preventDefault();if(!supabase){setMessage('Configure as variáveis do Supabase no arquivo .env antes de entrar.');return}const {error}=await supabase.auth.signInWithPassword({email,password});if(error){setMessage(error.message);return}setSession(true);setMessage('Login realizado.')}
+ async function logout(){await supabase?.auth.signOut();setSession(false)}
+ return <div className="container page-shell admin-page"><div className="page-intro"><span className="eyebrow">ÁREA RESTRITA</span><h1>Painel da<br/><em>professora.</em></h1><p>Gerencie publicações, materiais e conteúdos do Educação em Movimento.</p></div>
+ {!session?<form className="admin-login" onSubmit={login}><LockKeyhole/><h2>Acesso administrativo</h2><label>E-mail<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="username"/></label><label>Senha<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required autoComplete="current-password"/></label><button className="button button-dark">Entrar</button>{message&&<p role="status">{message}</p>}{!hasSupabase&&<small>Modo de demonstração: configure o Supabase para habilitar autenticação.</small>}</form>:<div className="admin-dashboard"><div className="admin-welcome"><h2>Bem-vinda ao painel.</h2><button className="button button-outline" onClick={logout}><LogOut size={16}/> Sair</button></div><div className="admin-actions"><div><PlusCircle/><h3>Publicações</h3><p>O módulo de edição de posts será conectado à tabela posts.</p></div><div><PlusCircle/><h3>Materiais</h3><p>Cadastro de arquivos, prévias, valores e links de checkout.</p></div><div><PlusCircle/><h3>Jogos</h3><p>Organização e publicação de experiências educacionais.</p></div></div><p className="source-note">Esta entrega inclui autenticação e esquema de dados inicial. Os formulários CRUD, upload seguro e gestão de pedidos são a próxima etapa de implementação.</p></div>}
+ <Link to="/" className="text-link">Voltar ao site</Link></div>
+}
+</file>
+
+<file path="src/pages/Contact.tsx">
+import { ArrowUpRight, Instagram, MessageCircle } from 'lucide-react'
+import { profile } from '../content'
+export default function Contact(){const phone=profile.whatsapp.replace(/\D/g,'');return <div className="container page-shell"><div className="page-intro"><span className="eyebrow">05 — CONTATO</span><h1>Vamos manter<br/><em>a conversa.</em></h1><p>Para conversar sobre materiais, experiências pedagógicas, projetos e possibilidades de formação.</p></div><div className="contact-grid"><a href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer"><MessageCircle/><span className="eyebrow">WHATSAPP</span><h2>Fale diretamente.</h2><span className="text-link">Iniciar conversa <ArrowUpRight size={16}/></span></a><a href={profile.instagram} target="_blank" rel="noreferrer"><Instagram/><span className="eyebrow">INSTAGRAM</span><h2>Acompanhe o trabalho.</h2><span className="text-link">@ana.claudiarocha <ArrowUpRight size={16}/></span></a></div><p className="source-note">O número de WhatsApp foi configurado a partir do contato informado na conversa (98 98789-8237). Confirme o número antes da publicação.</p></div>}
+</file>
+
+<file path="src/pages/Games.tsx">
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+export default function Games() {
+  return <div className="container page-shell"><div className="page-intro"><span className="eyebrow">02 — JOGOS E EXPERIÊNCIAS</span><h1>Aprender também<br/>é <em>experimentar.</em></h1><p>Atividades digitais para explorar conceitos, praticar habilidades e descobrir outras formas de aprender.</p></div>
+    <div className="listing-row"><div className="listing-number">01</div><div className="listing-main"><span className="eyebrow">MATEMÁTICA · ADIÇÃO</span><h2>Jardim das Adições</h2><p>Uma atividade baseada na folha pedagógica enviada: resolver operações e relacionar os resultados às cores indicadas na legenda.</p><Link to="/jogos/jardim-das-adicoes" className="text-link">Abrir atividade <ArrowRight size={16}/></Link></div><div className="listing-aside"><span>DISPONÍVEL</span><strong>01</strong></div></div>
+    <div className="future-note"><span>EM DESENVOLVIMENTO</span><h3>Novas experiências serão adicionadas.</h3><p>Jogos de vocabulário em Libras, leitura, escrita e outros conteúdos serão publicados conforme a validação pedagógica da professora.</p></div>
+  </div>
+}
+</file>
+
+<file path="src/pages/GardenGame.tsx">
+import { useMemo, useState } from 'react'
+import { ArrowLeft, CheckCircle2, RotateCcw, Lightbulb } from 'lucide-react'
+import { Link } from 'react-router-dom'
+
+const problems = [250+350,250+250,149+351,350+350,420+180,274+326,89+411,488+112,170+180,530+70,340+140,123+307,478+122,250+240,255+345].map((answer,i)=>{
+  const expressions = ['250 + 350','250 + 250','149 + 351','350 + 350','420 + 180','274 + 326','89 + 411','488 + 112','170 + 180','530 + 70','340 + 140','123 + 307','478 + 122','250 + 240','255 + 345']
+  return {id:i+1, expression:expressions[i], answer}
+})
+const categories = [
+  {id:'brown',label:'Menor que 500',color:'#8b5a35',test:(n:number)=>n<500},
+  {id:'red',label:'Igual a 500',color:'#c94743',test:(n:number)=>n===500},
+  {id:'wine',label:'Igual a 600',color:'#743b42',test:(n:number)=>n===600},
+  {id:'orange',label:'Maior que 600',color:'#e58a35',test:(n:number)=>n>600}
+]
+function categoryFor(n:number){return categories.find(c=>c.test(n))?.id ?? 'undefined'}
+export default function GardenGame(){
+ const [answers,setAnswers]=useState<Record<number,string>>({})
+ const [checked,setChecked]=useState(false)
+ const [showHint,setShowHint]=useState(false)
+ const [showSteps,setShowSteps]=useState<number|null>(null)
+ const [name,setName]=useState('')
+ const items=useMemo(()=>problems,[ ])
+ const complete=items.every(p=>answers[p.id])
+ const correct=items.filter(p=>answers[p.id]===categoryFor(p.answer)).length
+ return <div className="container page-shell game-page">
+  <Link to="/jogos" className="back-link"><ArrowLeft size={16}/> Todos os jogos</Link>
+  <div className="page-intro game-intro"><span className="eyebrow">JOGO 001 · MATEMÁTICA</span><h1>Jardim das<br/><em>Adições.</em></h1><p>Resolva cada operação e escolha a cor que representa o resultado. Você pode conferir uma dica sempre que precisar.</p></div>
+  <div className="game-instructions"><div><span className="eyebrow">COMO JOGAR</span><p>1. Leia a operação. 2. Calcule a soma. 3. Selecione a categoria de cor correspondente. 4. Confira suas respostas.</p></div><button className="button button-outline" onClick={()=>setShowHint(!showHint)}><Lightbulb size={16}/> {showHint?'Ocultar dica':'Ver dica'}</button></div>
+  {showHint && <div className="hint-box">Some os dois números primeiro. Depois compare o resultado com a legenda. A cor é uma forma de representar a categoria — leia sempre também o nome da categoria.</div>}
+  <div className="legend-grid">{categories.map(c=><div className="legend-item" key={c.id}><span style={{background:c.color}}/><div><strong>{c.label}</strong><small>{c.id==='brown'?'Resultado abaixo de 500':c.id==='red'?'Resultado exatamente 500':c.id==='wine'?'Resultado exatamente 600':'Resultado acima de 600'}</small></div></div>)}</div>
+  <div className="game-toolbar"><div><span className="eyebrow">SUAS OPERAÇÕES</span><strong>{Object.keys(answers).length} / {items.length} respondidas</strong></div><button className="button button-text" onClick={()=>{setAnswers({});setChecked(false);setShowSteps(null)}}><RotateCcw size={15}/> Reiniciar</button></div>
+  <div className="problem-grid">{items.map(p=><article className={`problem-card ${checked?'checked':''}`} key={p.id}><div className="problem-top"><span>OPERAÇÃO {String(p.id).padStart(2,'0')}</span>{checked && (answers[p.id]===categoryFor(p.answer)?<CheckCircle2 className="correct-icon"/>:<span className="wrong-icon">!</span>)}</div><strong className="equation">{p.expression}</strong><div className="color-options">{categories.map(c=><button key={c.id} aria-label={c.label} title={c.label} className={`color-choice ${answers[p.id]===c.id?'selected':''}`} style={{'--choice':c.color} as React.CSSProperties} onClick={()=>{setAnswers(a=>({...a,[p.id]:c.id}));setChecked(false)}}><span/></button>)}</div><div className="problem-bottom"><span>{answers[p.id]?categories.find(c=>c.id===answers[p.id])?.label:'Escolha uma categoria'}</span><button onClick={()=>setShowSteps(showSteps===p.id?null:p.id)}>{showSteps===p.id?'Fechar':'Ver cálculo'}</button></div>{showSteps===p.id&&<div className="calculation">{p.expression} = <strong>{p.answer}</strong></div>}{checked&&answers[p.id]!==categoryFor(p.answer)&&<p className="feedback">Revise a soma e compare com a legenda. Você consegue!</p>}</article>)}</div>
+  <div className="game-submit"><div><span className="eyebrow">FINALIZAR ATIVIDADE</span><p>{complete?'Todas as operações foram respondidas. Confira seu resultado.':'Responda às operações para conferir seu resultado.'}</p></div><button className="button button-dark" disabled={!complete} onClick={()=>setChecked(true)}>Conferir respostas <CheckCircle2 size={16}/></button></div>
+  {checked&&<div className="result-panel"><span className="eyebrow">RESULTADO DA ATIVIDADE</span><strong>{correct} de {items.length}</strong><p>{correct===items.length?'Muito bem! Você concluiu todas as operações corretamente.':'Você concluiu a atividade. Revise as questões indicadas e tente novamente.'}</p></div>}
+  <p className="source-note">Atividade adaptada do documento pedagógico “Atividade de Matemática” enviado pela professora. A folha original não define uma cor para resultados entre 500 e 600; por isso, a atividade preserva a legenda e sinaliza essa lacuna para revisão pedagógica.</p>
+ </div>
+}
+</file>
+
+<file path="src/pages/Home.tsx">
+import { ArrowDown, ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import SectionHeading from '../components/SectionHeading'
+import { profile } from '../content'
+
+export default function Home() {
+  return <>
+    <section className="hero container">
+      <div className="hero-copy">
+        <p className="eyebrow"><span className="eyebrow-line"/> EDUCAÇÃO · LIBRAS · INCLUSÃO</p>
+        <h1>Aprender é abrir<br/>caminhos <em>para todos.</em></h1>
+        <p className="hero-intro">Um espaço de troca, pesquisa e experiências de aprendizagem construído a partir da educação inclusiva e da educação de surdos.</p>
+        <div className="hero-actions"><Link to="/sobre" className="button button-dark">Conheça a professora <ArrowRight size={17}/></Link><Link to="/jogos" className="button button-text">Explorar experiências <ArrowDown size={16}/></Link></div>
+        <div className="hero-note"><span className="note-dot"/> UM ESPAÇO DE ANA CLAUDIA FURTADO ROCHA</div>
+      </div>
+      <div className="hero-visual">
+        <div className="portrait-frame">
+          <img src="/images/ana-claudia.jpg" alt="Retrato profissional de Ana Claudia Furtado Rocha" onError={e => { (e.currentTarget as HTMLImageElement).style.display='none' }}/>
+          <div className="portrait-placeholder"><span>AC</span><small>Retrato da professora</small><small>Adicionar imagem em public/images/ana-claudia.jpg</small></div>
+        </div>
+        <div className="portrait-caption"><span>01 / 06</span><span>Ensino que acolhe<br/>e transforma.</span></div>
+        <div className="vertical-note">EDUCAÇÃO EM MOVIMENTO · SÃO LUÍS, MA</div>
+      </div>
+      <a href="#manifesto" className="scroll-cue"><span>ROLE PARA DESCOBRIR</span><ArrowDown size={15}/></a>
+    </section>
+
+    <section id="manifesto" className="manifesto-section">
+      <div className="container manifesto-grid">
+        <div className="manifesto-label">UMA IDEIA QUE NOS MOVE <span>01</span></div>
+        <p>O conhecimento ganha força quando encontra <em>diferentes formas</em> de ser vivido, compreendido e compartilhado.</p>
+      </div>
+    </section>
+
+    <section className="section container">
+      <SectionHeading index="02" kicker="O ESPAÇO" title="Educação que se compartilha." description="Aqui, a experiência da sala de aula encontra a pesquisa, os recursos digitais e novas possibilidades de aprender."/>
+      <div className="feature-grid">
+        <Link to="/jogos" className="feature feature-large"><span className="feature-number">01 / EXPERIÊNCIAS</span><div><span className="feature-icon">↗</span><h3>Jogos e<br/>aprendizagens</h3><p>Atividades interativas pensadas para explorar, experimentar e aprender.</p></div><span className="feature-bottom">EXPLORAR JOGOS <ArrowRight size={15}/></span></Link>
+        <Link to="/materiais" className="feature feature-light"><span className="feature-number">02 / RECURSOS</span><div><span className="feature-icon">＋</span><h3>Materiais<br/>pedagógicos</h3><p>Propostas e recursos para apoiar o cotidiano de quem ensina e aprende.</p></div><span className="feature-bottom">VER MATERIAIS <ArrowRight size={15}/></span></Link>
+        <Link to="/novidades" className="feature feature-paper"><span className="feature-number">03 / CADERNO</span><div><span className="feature-icon">✳</span><h3>Ideias em<br/>movimento</h3><p>Reflexões, projetos, experiências e novidades da professora.</p></div><span className="feature-bottom">LER CADERNO <ArrowRight size={15}/></span></Link>
+      </div>
+    </section>
+
+    <section className="quote-section">
+      <div className="container quote-grid"><span className="eyebrow">A PROFESSORA</span><blockquote>“Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.”</blockquote><Link to="/sobre" className="text-link">Leia sobre minha trajetória <ArrowRight size={16}/></Link></div>
+    </section>
+
+    <section className="section container">
+      <SectionHeading index="04" kicker="PRIMEIRA EXPERIÊNCIA" title="Um jardim de possibilidades." description="A atividade de adição enviada pela professora ganha uma versão digital, com desafios, orientação e retorno visual." link="/jogos/jardim-das-adicoes" linkLabel="Experimentar o jogo"/>
+      <div className="game-teaser"><div className="game-art"><div className="sun-shape"/><div className="flower-shape">✿</div><span>MATEMÁTICA · ADIÇÃO</span></div><div className="game-teaser-copy"><span className="eyebrow">JOGO 001</span><h3>Jardim das<br/><em>Adições</em></h3><p>Resolva as operações e descubra a cor correspondente a cada resultado. Uma atividade inspirada no material pedagógico original.</p><Link className="button button-dark" to="/jogos/jardim-das-adicoes">Começar atividade <ArrowRight size={16}/></Link></div></div>
+    </section>
+  </>
+}
+</file>
+
+<file path="src/pages/Journal.tsx">
+import { BookOpen } from 'lucide-react'
+export default function Journal(){return <div className="container page-shell"><div className="page-intro"><span className="eyebrow">04 — CADERNO DE NOVIDADES</span><h1>Ideias que seguem<br/><em>em movimento.</em></h1><p>Um espaço para registrar experiências, projetos, reflexões e notícias relacionadas à educação inclusiva.</p></div><div className="empty-journal"><BookOpen size={28}/><span className="eyebrow">PRIMEIRA PUBLICAÇÃO EM BREVE</span><h2>Este caderno está começando.</h2><p>As publicações serão adicionadas pela professora por meio do painel administrativo.</p></div></div>}
+</file>
+
+<file path="src/pages/Materials.tsx">
+import { Download, LockKeyhole } from 'lucide-react'
+import { initialMaterials } from '../content'
+export default function Materials(){
+ return <div className="container page-shell"><div className="page-intro"><span className="eyebrow">03 — MATERIAIS PEDAGÓGICOS</span><h1>Recursos para<br/><em>compartilhar.</em></h1><p>Materiais criados para apoiar práticas de ensino e aprendizagem. Conteúdos serão publicados após organização e aprovação da professora.</p></div>
+ <div className="materials-toolbar"><span>CATÁLOGO INICIAL</span><span>GRATUITOS E PAGOS</span></div>
+ {initialMaterials.map((m,i)=><article className="material-row" key={m.title}><span className="material-no">0{i+1}</span><div><span className="eyebrow">{m.category} · {m.free?'ACESSO GRATUITO':'MATERIAL PAGO'}</span><h2>{m.title}</h2><p>{m.description}</p></div><span className="material-action"><Download size={18}/></span></article>)}
+ <div className="future-note"><LockKeyhole size={20}/><div><h3>Novos materiais em preparação</h3><p>Amostras, arquivos completos, valores e formas de pagamento serão exibidos quando a professora definir o catálogo comercial.</p></div></div>
+ </div>
+}
+</file>
+
+<file path="src/App.tsx">
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { ArrowDown, ArrowRight, ArrowUp, BookOpen, Instagram, Menu, MessageCircle, X, Accessibility, Type, Contrast } from 'lucide-react'
+import { profile } from './content'
+import Home from './pages/Home'
+import About from './pages/About'
+import Games from './pages/Games'
+import Materials from './pages/Materials'
+import Journal from './pages/Journal'
+import Contact from './pages/Contact'
+import Admin from './pages/Admin'
+import GardenGame from './pages/GardenGame'
+
+const nav = [
+  ['Sobre', '/sobre'], ['Jogos', '/jogos'], ['Materiais', '/materiais'], ['Caderno', '/novidades'], ['Contato', '/contato']
+]
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [largeText, setLargeText] = useState(false)
+  const [contrast, setContrast] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    setMenuOpen(false)
+  }, [location.pathname])
+
+  const phone = profile.whatsapp.replace(/\D/g, '')
+  return <div className={`${largeText ? 'large-text ' : ''}${contrast ? 'high-contrast' : ''}`}>
+    <a className="skip-link" href="#main">Pular para o conteúdo</a>
+    <header className="site-header">
+      <Link to="/" className="brand" aria-label="Educação em Movimento — início">
+        <span className="brand-mark">em.</span><span className="brand-name">educação<br/><i>em movimento</i></span>
+      </Link>
+      <button className="mobile-toggle icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen}>
+        {menuOpen ? <X/> : <Menu/>}
+      </button>
+      <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Navegação principal">
+        {nav.map(([label, path]) => <NavLink key={path} to={path} className={({isActive}) => isActive ? 'active' : ''}>{label}</NavLink>)}
+        <Link to="/materiais" className="nav-cta">Explorar materiais <ArrowUp size={14}/></Link>
+      </nav>
+    </header>
+
+    <main id="main">
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/sobre" element={<About/>}/>
+        <Route path="/jogos" element={<Games/>}/>
+        <Route path="/jogos/jardim-das-adicoes" element={<GardenGame/>}/>
+        <Route path="/materiais" element={<Materials/>}/>
+        <Route path="/novidades" element={<Journal/>}/>
+        <Route path="/contato" element={<Contact/>}/>
+        <Route path="/admin" element={<Admin/>}/>
+        <Route path="*" element={<div className="container section"><p>Esta página não foi encontrada.</p><Link className="text-link" to="/">Voltar ao início <ArrowRight size={16}/></Link></div>}/>
+      </Routes>
+    </main>
+
+    <footer className="footer">
+      <div className="footer-top">
+        <div><div className="brand footer-brand"><span className="brand-mark">em.</span><span className="brand-name">educação<br/><i>em movimento</i></span></div><p>Aprendizagem, Libras e inclusão em movimento.</p></div>
+        <div className="footer-links"><span className="eyebrow">NAVEGAR</span>{nav.map(([l,p])=><Link key={p} to={p}>{l}</Link>)}</div>
+        <div className="footer-links"><span className="eyebrow">ACOMPANHE</span><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUp size={13}/></a><Link to="/contato">Fale com a professora</Link></div>
+      </div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Ana Claudia Furtado Rocha</span><span>Educação, acessibilidade e partilha.</span><Link to="/admin">Área administrativa</Link></div>
+    </footer>
+
+    <div className="access-tools" aria-label="Ferramentas de acessibilidade">
+      <button className="tool-button" onClick={() => setLargeText(!largeText)} aria-pressed={largeText} title="Aumentar texto"><Type size={18}/></button>
+      <button className="tool-button" onClick={() => setContrast(!contrast)} aria-pressed={contrast} title="Alto contraste"><Contrast size={18}/></button>
+      <a className="tool-button" href="#main" title="Ir para o conteúdo"><Accessibility size={18}/></a>
+    </div>
+    <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp"><MessageCircle size={20}/><span>Vamos conversar</span></a>
+  </div>
+}
+</file>
+
+<file path="src/content.ts">
+export const profile = {
+  name: 'Ana Claudia Furtado Rocha',
+  role: 'Professora · Educação Inclusiva · Libras',
+  shortBio: 'Pedagoga, licenciada em Letras/Libras e Matemática, mestre em Educação Inclusiva e apaixonada pelo universo da educação.',
+  bio: `Sou pedagoga, licenciada em Letras-Libras e Matemática, mestre em Educação Inclusiva e apaixonada pelo universo da educação. Ao longo da minha trajetória, venho construindo experiências no ensino, na educação de surdos e na inclusão. Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem. Neste espaço, compartilho um pouco da minha história, dos meus conhecimentos e dos materiais que desenvolvo com dedicação e amor pela educação.`,
+  research: 'O ensino de Matemática: Libras e tecnologias digitais na educação de surdos em São Luís – MA.',
+  instagram: import.meta.env.VITE_INSTAGRAM || 'https://www.instagram.com/ana.claudiarocha/',
+  whatsapp: import.meta.env.VITE_WHATSAPP || '5598987898237'
+}
+
+export const education = [
+  { year: '2025–2026', title: 'Mestrado Profissional em Educação Inclusiva', institution: 'Universidade Estadual do Maranhão — UEMA' },
+  { year: '2024', title: 'Licenciatura em Matemática', institution: 'Centro Universitário Leonardo da Vinci — UNIASSELVI' },
+  { year: '2015–2019', title: 'Licenciatura em Letras/Libras', institution: 'Universidade Federal do Maranhão — UFMA' },
+  { year: '2003–2006', title: 'Pedagogia', institution: 'Universidade Estadual Vale do Acaraú — UVA' }
+]
+
+export const facts = [
+  { number: '06', label: 'especializações registradas no Lattes' },
+  { number: '03', label: 'graduações concluídas' },
+  { number: '01', label: 'mestrado profissional' },
+  { number: '02', label: 'artigos completos em periódicos' }
+]
+
+export const initialMaterials = [
+  { title: 'Jardim das Adições', description: 'Atividade interativa de Matemática baseada na folha pedagógica enviada.', category: 'Matemática', free: true }
+]
+</file>
+
+<file path="src/main.tsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import App from './App'
+import './styles.css'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>
+)
+</file>
+
+<file path="src/styles.css">
+:root{font-family:"DM Sans",sans-serif;color:#1c2926;background:#f5f2eb;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#1c2926;--green:#173d38;--green2:#28534b;--paper:#f5f2eb;--cream:#e9e4d9;--muted:#69716b;--line:#d8d4ca;--accent:#b66d4c;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.skip-link{position:absolute;left:-9999px;top:1rem;background:#fff;padding:1rem;z-index:99}.skip-link:focus{left:1rem}.site-header{height:88px;padding:0 clamp(22px,6vw,100px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(245,242,235,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:11px}.brand-mark{font:600 30px var(--serif);color:var(--green);letter-spacing:-3px}.brand-name{font-size:10px;line-height:1.05;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.brand-name i{font-style:normal;color:var(--muted);font-weight:500}.main-nav{display:flex;align-items:center;gap:clamp(16px,2.3vw,36px)}.main-nav>a{font-size:12px;color:#535e58;transition:color .2s}.main-nav>a:hover,.main-nav>a.active{color:var(--green)}.main-nav>a.active:after{content:"";display:block;height:1px;background:var(--accent);margin-top:5px}.main-nav .nav-cta{border:1px solid var(--green);padding:12px 15px;color:var(--green);display:flex;align-items:center;gap:10px}.mobile-toggle{display:none}.icon-button{border:0;background:none}.container{width:min(1180px,calc(100% - 48px));margin-inline:auto}.hero{min-height:690px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;position:relative;padding-top:55px;padding-bottom:95px}.hero-copy{padding:30px 0 30px 3.5vw;position:relative;z-index:2}.eyebrow{font-size:9px;letter-spacing:.16em;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:9px}.eyebrow-line{width:26px;height:1px;background:var(--accent)}h1,h2,h3,p{margin-top:0}.hero h1,.page-intro h1{font:400 clamp(54px,7.2vw,100px)/.94 var(--serif);letter-spacing:-.055em;margin:38px 0 27px;color:var(--green)}h1 em,h2 em{font-weight:400;color:var(--accent)}.hero-intro{max-width:460px;color:#5d6962;font-size:15px;line-height:1.8}.hero-actions{display:flex;gap:24px;align-items:center;margin-top:34px;flex-wrap:wrap}.button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 19px;font-size:11px;font-weight:600;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}.button-dark{background:var(--green);color:#fff}.button-dark:hover{background:#28534b}.button-text{padding-inline:0;background:transparent;color:var(--green)}.button-outline{border:1px solid var(--line);background:transparent;color:var(--green)}.button:disabled{opacity:.45;cursor:not-allowed;transform:none}.hero-note{margin-top:70px;font-size:9px;letter-spacing:.13em;color:#7b817a;display:flex;gap:10px;align-items:center}.note-dot{width:6px;height:6px;background:var(--accent);border-radius:50%}.hero-visual{height:530px;position:relative;margin-left:4vw}.portrait-frame{position:absolute;inset:15px 45px 30px 20px;background:#d8d2c5;overflow:hidden}.portrait-frame img,.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%;position:relative;z-index:2}.portrait-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:var(--green);background:linear-gradient(145deg,#d9d6ca,#b8c3b7)}.portrait-placeholder span{font:100px var(--serif);opacity:.5}.portrait-placeholder small{font-size:10px;letter-spacing:.08em}.portrait-caption{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 45px 0 20px;font-size:10px;color:var(--muted);line-height:1.5}.vertical-note{position:absolute;right:0;top:50px;writing-mode:vertical-rl;font-size:8px;letter-spacing:.18em;color:#858b83}.scroll-cue{position:absolute;bottom:27px;left:3.5vw;display:flex;gap:13px;align-items:center;color:var(--muted);font-size:8px;letter-spacing:.15em}.manifesto-section{background:var(--green);color:#f5f2eb;padding:90px 0}.manifesto-grid{display:grid;grid-template-columns:1fr 2fr;gap:50px;align-items:start}.manifesto-label{font-size:9px;letter-spacing:.16em;color:#c6cfc5;display:flex;justify-content:space-between}.manifesto-grid p{font:400 clamp(30px,4.2vw,54px)/1.16 var(--serif);letter-spacing:-.025em;max-width:780px;margin:0}.manifesto-grid em{color:#d6a17f}.section{padding-top:110px;padding-bottom:110px}.section-heading{display:grid;grid-template-columns:1fr 2fr;gap:50px;margin-bottom:50px}.section-index{font-size:9px;letter-spacing:.15em;color:var(--muted);padding-top:12px}.section-index span{color:var(--accent)}.section-heading-main h2{font:400 clamp(37px,4.7vw,60px)/1 var(--serif);letter-spacing:-.04em;color:var(--green);margin:0 0 17px}.section-heading-main p{max-width:560px;color:var(--muted);font-size:13px;line-height:1.8}.text-link{display:inline-flex;gap:12px;align-items:center;color:var(--green);font-size:11px;font-weight:700;border-bottom:1px solid #a7b0a6;padding-bottom:7px;margin-top:12px}.feature-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}.feature{min-height:330px;padding:25px 27px 22px;display:flex;flex-direction:column;justify-content:space-between;transition:background .25s}.feature:hover{background:#e8e4d9}.feature-large{background:#e7e3d8}.feature-light{background:#eeece5}.feature-paper{background:#dedfd5}.feature-number,.feature-bottom{font-size:8px;letter-spacing:.15em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}.feature-icon{font:28px var(--serif);color:var(--accent)}.feature h3{font:400 36px/.98 var(--serif);letter-spacing:-.035em;color:var(--green);margin:15px 0}.feature p{font-size:11px;line-height:1.7;color:var(--muted);max-width:230px;margin:0}.quote-section{background:#e9e4d9;padding:90px 0}.quote-grid{display:grid;grid-template-columns:1fr 2fr;gap:30px}.quote-grid blockquote{font:400 clamp(30px,4vw,48px)/1.2 var(--serif);color:var(--green);margin:0;max-width:780px}.quote-grid .text-link{grid-column:2;justify-self:start}.game-teaser{display:grid;grid-template-columns:1.1fr .9fr;background:#e7e3d8;min-height:390px}.game-art{position:relative;overflow:hidden;background:#d5ddce;display:flex;align-items:flex-end;padding:25px}.game-art>span{font-size:9px;letter-spacing:.16em;position:relative;z-index:2;color:#385348}.sun-shape{position:absolute;width:230px;height:230px;border-radius:50%;background:#e7b27c;top:35px;left:20%;opacity:.8}.flower-shape{position:absolute;font-size:220px;color:#42694e;left:30%;top:65px;line-height:1}.game-teaser-copy{padding:55px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.game-teaser-copy h3{font:400 53px/.95 var(--serif);color:var(--green);margin:25px 0}.game-teaser-copy p{font-size:12px;line-height:1.8;color:var(--muted);max-width:350px}.game-teaser-copy .button{margin-top:15px}.footer{background:#172f2b;color:#f5f2eb;padding:65px clamp(24px,6vw,100px) 22px}.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;padding-bottom:60px}.footer-brand .brand-mark{color:#e6e1d5}.footer-brand .brand-name i{color:#c3c9c0}.footer-top p{font-size:12px;color:#b8c2b9;margin-top:20px}.footer-links{display:flex;flex-direction:column;gap:14px}.footer-links .eyebrow{color:#a9b5aa;margin-bottom:5px}.footer-links a{font-size:11px;color:#e1e5de;display:flex;gap:8px;align-items:center}.footer-bottom{border-top:1px solid #40544d;padding-top:20px;display:flex;justify-content:space-between;gap:15px;font-size:9px;color:#b2beb4}.page-shell{padding-top:70px;padding-bottom:110px}.page-intro{padding:25px 0 75px;border-bottom:1px solid var(--line);margin-bottom:65px}.page-intro h1{font-size:clamp(54px,7vw,88px);margin:32px 0 20px}.page-intro>p{max-width:520px;color:var(--muted);font-size:14px;line-height:1.8}.about-lead{display:grid;grid-template-columns:.8fr 1.2fr;gap:9vw;align-items:center;padding-bottom:100px}.about-photo{height:440px;background:#d9d6ca;position:relative;overflow:hidden}.about-photo>span{position:absolute;inset:auto 0 0;padding:10px;text-align:center;font-size:10px;color:var(--green);z-index:1}.about-text h2{font:400 45px var(--serif);color:var(--green);margin:22px 0}.about-text p{font-size:14px;line-height:1.95;color:#59665e}.about-signature{font:italic 22px var(--serif);color:var(--green)!important;margin-top:30px}.timeline{border-top:1px solid var(--line)}.timeline-item{display:grid;grid-template-columns:150px 1fr 40px;gap:20px;padding:25px 0;border-bottom:1px solid var(--line);align-items:start}.timeline-item>span:first-child{font-size:11px;color:var(--accent);font-weight:700}.timeline-item h3{font:400 22px var(--serif);margin:0 0 6px;color:var(--green)}.timeline-item p{font-size:11px;color:var(--muted);margin:0}.timeline-no{font-size:9px;color:#a0a49b;text-align:right}.facts-band{background:var(--green);color:#fff;padding:45px;margin:20px 0 80px}.facts-band>.eyebrow{color:#c3cec3}.facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:35px 0}.facts-grid div{display:flex;flex-direction:column;gap:10px;border-right:1px solid #49635a;padding-right:15px}.facts-grid strong{font:400 54px var(--serif);color:#e3b18f}.facts-grid span{font-size:10px;color:#d0d8d0;line-height:1.5}.facts-band small{font-size:9px;color:#aebbb0}.research-block{max-width:800px;margin-left:auto}.research-block h2{font:400 clamp(35px,4.4vw,54px)/1.1 var(--serif);color:var(--green);margin:25px 0}.research-block p{font-size:13px;line-height:1.9;color:var(--muted)}.listing-row{display:grid;grid-template-columns:80px 1fr 120px;gap:30px;padding:35px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.listing-number{font:32px var(--serif);color:var(--accent)}.listing-main h2,.material-row h2{font:400 36px var(--serif);color:var(--green);margin:15px 0}.listing-main p,.material-row p{max-width:570px;font-size:12px;line-height:1.8;color:var(--muted)}.listing-aside{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}.listing-aside span{font-size:8px;letter-spacing:.12em;color:var(--green)}.listing-aside strong{font:44px var(--serif);color:#d4d0c5}.future-note{margin-top:55px;padding:28px;background:#e9e4d9;display:flex;gap:20px;align-items:flex-start;color:var(--green)}.future-note h3{font:400 25px var(--serif);margin:0 0 8px}.future-note p{font-size:11px;line-height:1.7;color:var(--muted);margin:0;max-width:650px}.materials-toolbar{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.15em;color:var(--muted);padding-bottom:15px}.material-row{display:grid;grid-template-columns:60px 1fr 60px;gap:25px;padding:28px 0;border-top:1px solid var(--line);align-items:center}.material-no{font:25px var(--serif);color:var(--accent)}.material-action{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;color:var(--green)}.empty-journal{padding:70px 30px;background:#e9e4d9;text-align:center;display:flex;align-items:center;flex-direction:column}.empty-journal svg{color:var(--accent);margin-bottom:25px}.empty-journal h2{font:400 36px var(--serif);color:var(--green);margin:20px 0 10px}.empty-journal p{font-size:12px;color:var(--muted)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}.contact-grid>a{padding:45px;min-height:260px;display:flex;flex-direction:column;align-items:flex-start;border-right:1px solid var(--line);transition:background .2s}.contact-grid>a:hover{background:#e9e4d9}.contact-grid>a:last-child{border:0}.contact-grid svg{color:var(--accent);margin-bottom:30px}.contact-grid h2{font:400 32px var(--serif);color:var(--green);margin:15px 0}.source-note{font-size:10px;line-height:1.7;color:#777f77;margin-top:30px}.back-link{display:inline-flex;align-items:center;gap:10px;font-size:11px;color:var(--muted);margin-bottom:40px}.game-intro{max-width:800px}.game-instructions{display:flex;justify-content:space-between;gap:25px;align-items:center;background:#e9e4d9;padding:24px;margin-bottom:20px}.game-instructions p{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 0 0}.hint-box{padding:15px 20px;background:#e0e9df;color:#264a3d;font-size:12px;line-height:1.7;margin-bottom:20px}.legend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:25px 0 50px}.legend-item{background:#f5f2eb;padding:18px;display:flex;align-items:center;gap:12px}.legend-item>span{width:25px;height:25px;border-radius:50%;flex:none}.legend-item strong,.legend-item small{display:block}.legend-item strong{font-size:10px}.legend-item small{font-size:9px;color:var(--muted);margin-top:4px}.game-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.game-toolbar strong{display:block;font:24px var(--serif);color:var(--green);margin-top:8px}.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.problem-card{border:1px solid var(--line);padding:20px;background:#faf8f3}.problem-top,.problem-bottom{display:flex;justify-content:space-between;align-items:center}.problem-top{font-size:8px;letter-spacing:.13em;color:var(--muted)}.correct-icon{color:#36734e;width:18px}.wrong-icon{color:#a43f36;font-weight:700}.equation{display:block;font:32px var(--serif);color:var(--green);margin:24px 0}.color-options{display:flex;gap:10px}.color-choice{width:37px;height:37px;border-radius:50%;border:2px solid transparent;background:transparent;padding:5px}.color-choice span{display:block;width:100%;height:100%;border-radius:50%;background:var(--choice)}.color-choice.selected{border-color:var(--ink)}.problem-bottom{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:9px;color:var(--muted)}.problem-bottom button{border:0;background:none;color:var(--green);text-decoration:underline;font-size:9px}.calculation{padding:12px;background:#e9e4d9;margin-top:10px;font-size:12px}.feedback{font-size:10px;color:#9a4b3d;margin:10px 0 0}.game-submit{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-top:1px solid var(--line);margin-top:35px}.game-submit p{font-size:11px;color:var(--muted);margin:8px 0 0}.result-panel{background:var(--green);color:white;padding:30px;margin-top:20px}.result-panel .eyebrow{color:#d2ddd1}.result-panel strong{display:block;font:55px var(--serif);color:#e4b28f;margin:15px 0}.result-panel p{font-size:12px;color:#e0e5dd}.admin-login{width:min(440px,100%);border:1px solid var(--line);padding:35px;display:flex;flex-direction:column;gap:17px;margin-bottom:35px}.admin-login>svg{color:var(--accent)}.admin-login h2{font:32px var(--serif);color:var(--green);margin:0}.admin-login label{font-size:10px;color:var(--muted);display:flex;flex-direction:column;gap:8px}.admin-login input{padding:13px;border:1px solid var(--line);background:#fffefa;color:var(--ink)}.admin-login small,.admin-login p{font-size:10px;color:var(--muted);line-height:1.6}.admin-dashboard{padding:30px;background:#e9e4d9}.admin-welcome{display:flex;justify-content:space-between;align-items:center}.admin-welcome h2{font:32px var(--serif);color:var(--green)}.admin-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.admin-actions>div{background:#f5f2eb;padding:22px}.admin-actions svg{color:var(--accent)}.admin-actions h3{font:24px var(--serif);color:var(--green);margin:15px 0 8px}.admin-actions p{font-size:10px;line-height:1.7;color:var(--muted)}.access-tools{position:fixed;right:18px;bottom:90px;z-index:30;display:flex;flex-direction:column;gap:7px}.tool-button{width:42px;height:42px;border:1px solid #bfc8bd;background:#f5f2eb;color:var(--green);display:grid;place-items:center;border-radius:50%}.tool-button[aria-pressed=true]{background:var(--green);color:white}.whatsapp-float{position:fixed;right:18px;bottom:20px;z-index:30;background:#1c493f;color:white;padding:13px 17px;border-radius:40px;display:flex;align-items:center;gap:9px;font-size:10px;box-shadow:0 5px 20px #142d2926}.large-text{font-size:112.5%}.high-contrast{--paper:#fff;--ink:#000;--green:#002d25;--muted:#303830;background:#fff;color:#000}.high-contrast .site-header,.high-contrast .feature,.high-contrast .problem-card{background:#fff}.high-contrast a,.high-contrast p{color:#111}.high-contrast .button-dark{background:#000;color:#fff}:focus-visible{outline:3px solid #b66d4c;outline-offset:3px}
+@media(max-width:850px){.site-header{height:74px}.mobile-toggle{display:block}.main-nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);padding:25px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}.main-nav.open{display:flex}.main-nav>a{padding:10px}.hero{grid-template-columns:1fr;min-height:0;padding-top:55px;padding-bottom:95px}.hero-copy{padding:0}.hero h1{font-size:clamp(55px,12vw,85px)}.hero-visual{height:430px;margin:50px 0 0 5vw}.portrait-frame{inset:0 40px 25px 0}.portrait-caption{padding-left:0}.scroll-cue{left:0}.manifesto-grid,.section-heading,.quote-grid{grid-template-columns:1fr;gap:25px}.quote-grid .text-link{grid-column:1}.feature-grid{grid-template-columns:1fr 1fr}.feature-large{grid-column:span 2}.game-teaser{grid-template-columns:1fr}.game-art{min-height:270px}.game-teaser-copy{padding:35px}.about-lead{grid-template-columns:1fr;gap:35px}.about-photo{height:400px;width:min(420px,100%)}.facts-grid{grid-template-columns:repeat(2,1fr)}.legend-grid{grid-template-columns:repeat(2,1fr)}.problem-grid{grid-template-columns:repeat(2,1fr)}.footer-top{grid-template-columns:1fr 1fr}.footer-top>div:first-child{grid-column:span 2}}
+@media(max-width:560px){.container{width:calc(100% - 36px)}.hero h1,.page-intro h1{font-size:54px}.hero-visual{height:360px}.hero-note{margin-top:45px}.manifesto-section{padding:65px 0}.manifesto-grid p{font-size:34px}.section{padding-top:75px;padding-bottom:75px}.feature-grid{grid-template-columns:1fr}.feature-large{grid-column:auto}.feature{min-height:270px}.quote-section{padding:65px 0}.quote-grid blockquote{font-size:34px}.game-teaser-copy h3{font-size:46px}.page-shell{padding-top:45px}.page-intro{padding-bottom:45px;margin-bottom:45px}.timeline-item{grid-template-columns:85px 1fr 25px;gap:10px}.timeline-item h3{font-size:18px}.facts-band{padding:25px 20px}.facts-grid strong{font-size:42px}.listing-row{grid-template-columns:35px 1fr;gap:15px}.listing-aside{grid-column:2;align-items:flex-start;gap:8px}.material-row{grid-template-columns:35px 1fr 35px;gap:10px}.material-row h2{font-size:27px}.contact-grid{grid-template-columns:1fr}.contact-grid>a{border-right:0;border-bottom:1px solid var(--line);min-height:220px;padding:30px}.contact-grid>a:last-child{border-bottom:0}.game-instructions,.game-submit{align-items:flex-start;flex-direction:column}.legend-grid{grid-template-columns:1fr 1fr}.legend-item{padding:12px 8px}.legend-item strong{font-size:9px}.problem-grid{grid-template-columns:1fr}.problem-card{padding:18px}.footer-top{grid-template-columns:1fr 1fr;gap:30px}.footer-bottom{flex-direction:column}.admin-actions{grid-template-columns:1fr}.admin-welcome{align-items:flex-start;gap:15px;flex-direction:column}.access-tools{right:10px;bottom:88px}.whatsapp-float{right:10px;bottom:15px}.whatsapp-float span{display:none}.whatsapp-float{width:46px;height:46px;justify-content:center;padding:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</file>
+
+<file path="supabase/schema.sql">
+-- Execute no SQL Editor do Supabase.
+create extension if not exists pgcrypto;
+
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.posts (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  slug text not null unique,
+  excerpt text not null default '',
+  body text not null default '',
+  cover_url text,
+  status text not null default 'draft' check (status in ('draft','published')),
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.materials (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text not null default '',
+  category text not null default 'Atividade',
+  is_free boolean not null default true,
+  price_cents integer check (price_cents is null or price_cents >= 0),
+  preview_path text,
+  file_path text,
+  checkout_url text,
+  status text not null default 'draft' check (status in ('draft','published')),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.games (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  description text not null default '',
+  route text not null unique,
+  category text not null default 'Aprendizagem',
+  status text not null default 'published' check (status in ('draft','published')),
+  created_at timestamptz not null default now()
+);
+
+insert into public.games (title, description, route, category)
+values ('Jardim das Adições', 'Resolva as operações e descubra a cor correspondente a cada resultado.', '/jogos/jardim-das-adicoes', 'Matemática')
+on conflict (route) do nothing;
+
+alter table public.admin_users enable row level security;
+alter table public.posts enable row level security;
+alter table public.materials enable row level security;
+alter table public.games enable row level security;
+
+-- Função central: somente usuários explicitamente cadastrados em admin_users administram.
+create or replace function public.is_admin()
+returns boolean language sql stable security definer set search_path = public
+as $$
+  select exists (select 1 from public.admin_users where user_id = auth.uid());
+$$;
+
+create policy "published posts are public" on public.posts
+for select using (status = 'published' or public.is_admin());
+create policy "admins manage posts" on public.posts
+for all using (public.is_admin()) with check (public.is_admin());
+
+create policy "published materials are public" on public.materials
+for select using (status = 'published' or public.is_admin());
+create policy "admins manage materials" on public.materials
+for all using (public.is_admin()) with check (public.is_admin());
+
+create policy "published games are public" on public.games
+for select using (status = 'published' or public.is_admin());
+create policy "admins manage games" on public.games
+for all using (public.is_admin()) with check (public.is_admin());
+
+create policy "admins can see own admin row" on public.admin_users
+for select using (user_id = auth.uid());
+create policy "admin list managed outside client" on public.admin_users
+for all using (false) with check (false);
+
+-- Storage: crie buckets 'public-assets' (público) e 'paid-materials' (privado).
+-- Os arquivos pagos devem ser entregues por Edge Function/plataforma de pagamento,
+-- nunca por URL pública persistente.
+</file>
+
+<file path=".env.example">
+VITE_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+VITE_SUPABASE_ANON_KEY=SUA_CHAVE_ANON_PUBLICA
+VITE_WHATSAPP=5598987898237
+VITE_INSTAGRAM=https://www.instagram.com/ana.claudiarocha/
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173d38" />
+    <meta name="description" content="Educação em Movimento — espaço de aprendizagem, Libras, educação inclusiva e materiais pedagógicos de Ana Claudia Furtado Rocha." />
+    <title>Educação em Movimento | Ana Claudia Furtado Rocha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "educacao-em-movimento",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.2",
+    "vite": "^5.4.11"
+  }
+}
+</file>
+
+<file path="README.md">
+# Educação em Movimento
+
+Projeto inicial profissional em React + TypeScript + Vite, com identidade editorial acadêmica, rotas, jogo de matemática baseado na atividade enviada e integração opcional com Supabase.
+
+## Requisitos
+- Node.js 20+
+- npm
+
+## Executar localmente
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+No Windows PowerShell, copie `.env.example` para `.env` manualmente.
+
+## Build
+```bash
+npm run build
+npm run preview
+```
+
+## Supabase
+1. Crie um projeto no Supabase.
+2. Abra SQL Editor e execute `supabase/schema.sql`.
+3. Copie URL e anon key para `.env`.
+4. Crie o usuário da professora em Authentication > Users.
+5. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+6. Nunca coloque `service_role` no frontend.
+7. Revise políticas RLS antes de publicar.
+
+O painel `/admin` exige login. O primeiro usuário autenticado pode entrar nesta versão-base; para produção, restrinja o acesso por tabela de administradores conforme indicado no SQL.
+
+## Conteúdo que precisa ser substituído/completado
+- `public/images/ana-claudia.jpg`: retrato profissional autorizado.
+- Vídeos reais em Libras e legendas revisadas.
+- Textos e produtos aprovados pela professora.
+- Preços, links de pagamento e política de entrega.
+- Conteúdo da atividade de Português: o arquivo correspondente não está incluído nesta entrega, então não inventei perguntas.
+
+## Acessibilidade
+- Navegação por teclado e foco visível.
+- Contraste elevado e tamanho de texto ajustável.
+- Respeita `prefers-reduced-motion`.
+- Feedback de jogo por texto e ícone, não apenas cor.
+- Vídeos precisam de legenda e versão em Libras revisada por pessoa fluente.
+- VLibras é opcional e não substitui vídeos em Libras nem revisão humana.
+
+## Segurança e publicação
+Antes de publicar:
+- Troque o acesso provisório de admin por allowlist/roles no banco.
+- Configure domínio, HTTPS, políticas de privacidade e consentimento.
+- Não publique dados residenciais, documentos pessoais ou dados de estudantes.
+- Materiais pagos devem ficar em bucket privado e ser entregues por links assinados ou plataforma de checkout.
+- Não armazene dados de alunos menores sem base legal, consentimento e desenho de proteção adequado.
+</file>
+
+<file path="tsconfig.app.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2020", "useDefineForClassFields": true, "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext", "skipLibCheck": true, "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true, "resolveJsonModule": true, "isolatedModules": true,
+    "moduleDetection": "force", "noEmit": true, "jsx": "react-jsx", "strict": true,
+    "noUnusedLocals": true, "noUnusedParameters": true, "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
+}
+</file>
+
+<file path="tsconfig.node.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "ES2022", "lib": ["ES2023"], "module": "ESNext", "skipLibCheck": true,
+    "moduleResolution": "bundler", "allowImportingTsExtensions": true, "verbatimModuleSyntax": true,
+    "moduleDetection": "force", "noEmit": true, "strict": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="vite.config.ts">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+export default defineConfig({ plugins: [react()] })
+</file>
+
+</files>
