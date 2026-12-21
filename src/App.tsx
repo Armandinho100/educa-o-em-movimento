@@ -1,36 +1,33 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Contrast, Instagram, Menu, MessageCircle, Type, X } from 'lucide-react'
 import { profile } from './content'
 import Home from './pages/Home'
 import About from './pages/About'
-import Games from './pages/Games'
-import Materials from './pages/Materials'
+import Activities from './pages/Activities'
 import Journal from './pages/Journal'
 import Contact from './pages/Contact'
 import Admin from './pages/Admin'
 import VLibras from './components/VLibras'
 
 const nav = [
-  ['Sobre', '/sobre'], ['Jogos', '/jogos'], ['Materiais', '/materiais'], ['Caderno', '/novidades'], ['Contato', '/contato']
+  ['Sobre', '/sobre'], ['Atividades', '/atividades'], ['Caderno', '/novidades'], ['Contato', '/contato']
 ]
 
-const SITE = 'Educação em Movimento'
+const SITE = 'Matemática em Movimento'
 const titles: Record<string, string> = {
   '/': `${SITE} | Ana Claudia`,
   '/sobre': `Sobre a professora | ${SITE}`,
-  '/jogos': `Jogos e experiências | ${SITE}`,
-  '/materiais': `Materiais pedagógicos | ${SITE}`,
+  '/atividades': `Atividades e materiais | ${SITE}`,
   '/novidades': `Caderno de novidades | ${SITE}`,
   '/contato': `Contato | ${SITE}`,
   '/admin': `Área restrita | ${SITE}`
 }
 
 const descriptions: Record<string, string> = {
-  '/': 'Jogos, materiais e reflexões sobre educação inclusiva, Libras e educação de surdos, por Ana Claudia.',
+  '/': 'Jogos, materiais e reflexões sobre Matemática, Libras e educação de surdos, por Ana Claudia.',
   '/sobre': 'Pedagoga, licenciada em Letras-Libras e Matemática e mestre em Educação Inclusiva. Conheça a trajetória de Ana Claudia.',
-  '/jogos': 'Atividades digitais para explorar conceitos e descobrir outras formas de aprender.',
-  '/materiais': 'Materiais pedagógicos para apoiar práticas de ensino e aprendizagem.',
+  '/atividades': 'Jogos e materiais pedagógicos para apoiar quem ensina e quem aprende.',
   '/novidades': 'Experiências, projetos e reflexões sobre educação inclusiva.',
   '/contato': 'Fale com Ana Claudia sobre materiais, projetos e formação.'
 }
@@ -54,9 +51,9 @@ function savePref(key: string, value: boolean) {
 }
 
 function Brand({ footer = false }: { footer?: boolean }) {
-  return <Link to="/" className={footer ? 'brand brand-footer' : 'brand'} aria-label="Educação em Movimento, página inicial">
+  return <Link to="/" className={footer ? 'brand brand-footer' : 'brand'} aria-label="Matemática em Movimento, página inicial">
     <span className="brand-mark" aria-hidden="true"/>
-    <span className="brand-text"><strong>Educação em Movimento</strong><small>Ana Claudia</small></span>
+    <span className="brand-text"><strong>Matemática em Movimento</strong><small>Ana Claudia</small></span>
   </Link>
 }
 
@@ -118,8 +115,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/sobre" element={<About/>}/>
-        <Route path="/jogos" element={<Games/>}/>
-        <Route path="/materiais" element={<Materials/>}/>
+        <Route path="/atividades" element={<Activities/>}/>
+        <Route path="/jogos" element={<Navigate to="/atividades" replace/>}/>
+        <Route path="/materiais" element={<Navigate to="/atividades" replace/>}/>
         <Route path="/novidades" element={<Journal/>}/>
         <Route path="/contato" element={<Contact/>}/>
         <Route path="/admin" element={<Admin/>}/>
@@ -148,7 +146,7 @@ export default function App() {
       <div className="container footer-top">
         <div className="footer-about">
           <Brand footer/>
-          <p>Educação inclusiva, Libras e aprendizagem para todos, em São Luís, Maranhão.</p>
+          <p>Matemática, Libras e aprendizagem para todos, em São Luís, Maranhão.</p>
         </div>
         <div className="footer-links"><h3>Navegar</h3>{nav.map(([l, p]) => <Link key={p} to={p}>{l}</Link>)}</div>
         <div className="footer-links"><h3>Acompanhe</h3><a href={profile.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={14}/></a><Link to="/contato">Fale com a professora</Link></div>

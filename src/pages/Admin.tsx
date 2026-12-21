@@ -48,7 +48,7 @@ export default function Admin() {
   return <div className="container admin-page">
     <div className="page-head">
       <h1>Painel da professora</h1>
-      <p>Gerencie publicações, materiais e jogos do Educação em Movimento.</p>
+      <p>Gerencie publicações, materiais e jogos do Matemática em Movimento.</p>
     </div>
     {loading ? <p role="status">Carregando…</p> : !session
       ? <form className="admin-login" onSubmit={login}>

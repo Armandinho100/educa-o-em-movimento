@@ -13,24 +13,8 @@ export const profile = {
   whatsapp: import.meta.env.VITE_WHATSAPP || '5598987898237'
 }
 
-export const education = [
-  { year: '2025–2026', title: 'Mestrado Profissional em Educação Inclusiva', institution: 'Universidade Estadual do Maranhão — UEMA' },
-  { year: '2024', title: 'Licenciatura em Matemática', institution: 'Centro Universitário Leonardo da Vinci — UNIASSELVI' },
-  { year: '2015–2019', title: 'Licenciatura em Letras/Libras', institution: 'Universidade Federal do Maranhão — UFMA' },
-  { year: '2003–2006', title: 'Pedagogia', institution: 'Universidade Estadual Vale do Acaraú — UVA' }
-]
-
-// Dados do Currículo Lattes. Ao atualizar o Lattes, revise a data abaixo e os números de `facts`.
 export const lattes = {
-  url: 'https://lattes.cnpq.br/5842005512482286',
-  updatedAt: '19 de dezembro de 2026'
+  url: 'https://lattes.cnpq.br/5842005512482286'
 }
-
-export const facts = [
-  { number: '06', label: 'especializações registradas no Lattes' },
-  { number: '03', label: 'graduações concluídas' },
-  { number: '01', label: 'mestrado profissional' },
-  { number: '02', label: 'artigos completos em periódicos' }
-]
 
 export const initialMaterials: { title: string; description: string; category: string; free: boolean }[] = []

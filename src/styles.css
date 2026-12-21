@@ -1,5 +1,5 @@
 /* ============================================================
-   Educação em Movimento — identidade visual
+   Matemática em Movimento — identidade visual
    Conceito: azulejos de São Luís (geometria + cor) como assinatura.
    Tipografia: Young Serif (títulos) + Lexend (texto, desenhada para leitura fluida).
    ============================================================ */
@@ -78,7 +78,7 @@ main{overflow-x:clip}
 .hero-intro{font-size:1.175rem;color:var(--muted);max-width:34rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .hero-visual{position:relative;width:100%;max-width:480px;justify-self:end;padding-bottom:30px}
-.hero-tiles{position:absolute;right:-26px;top:-26px;width:72%;height:68%;border-radius:var(--r-lg);background:url(/patterns/azulejo-color.svg) 0 0/72px 72px;box-shadow:inset 0 0 0 3px var(--cobalt)}
+.hero-tiles{position:absolute;right:-26px;top:-26px;width:74%;height:70%;border-radius:var(--r-lg);background:url(/patterns/azulejo-color.svg) 0 0/60px 60px;opacity:.22;-webkit-mask-image:linear-gradient(225deg,#000 20%,transparent 85%);mask-image:linear-gradient(225deg,#000 20%,transparent 85%)}
 .hero-photo{position:relative;z-index:2;aspect-ratio:4/5;border-radius:var(--r-lg) var(--r-lg) 150px var(--r-lg);overflow:hidden;background:var(--teal);box-shadow:var(--shadow)}
 .hero-photo img,.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .photo-fallback{position:absolute;inset:0;display:grid;place-items:center;font:400 6rem var(--display);color:rgba(255,255,255,.35)}
@@ -150,23 +150,7 @@ main{overflow-x:clip}
 .about-block{padding-top:16px;border-top:2px solid var(--line);font-size:1.05rem;line-height:1.75;color:var(--ink);max-width:36rem}
 .about-quote{margin:18px 0 0;padding:22px 26px;border-left:5px solid var(--saffron);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--sun);font:400 1.2rem/1.45 var(--display);color:var(--teal-dark)}
 
-.timeline{list-style:none;margin:0 0 0 8px;padding:0;border-left:3px solid var(--cobalt)}
-.timeline-item{position:relative;padding:0 0 34px 42px}
-.timeline-item:last-child{padding-bottom:0}
-.timeline-item::before{content:"";position:absolute;left:-12px;top:4px;width:21px;height:21px;border-radius:50%;background:var(--saffron);border:4px solid var(--chalk);box-shadow:0 0 0 2px var(--cobalt)}
-.timeline-year{display:block;font-variant-numeric:tabular-nums;font-weight:600;color:var(--cobalt);font-size:.95rem;margin-bottom:4px}
-.timeline-item h3{font-size:1.35rem;margin-bottom:4px}
-.timeline-item p{color:var(--muted)}
 
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0}
-.fact{padding:24px;border-radius:var(--r-md);display:grid;grid-template-rows:auto 1fr;align-content:start;gap:10px}
-.fact dd{order:-1}
-.fact:nth-child(1){background:var(--sky)}
-.fact:nth-child(2){background:var(--mint)}
-.fact:nth-child(3){background:var(--sun)}
-.fact:nth-child(4){background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
-.fact dd{margin:0;font:400 2.8rem/1 var(--display);color:var(--teal);font-variant-numeric:tabular-nums}
-.fact dt{color:var(--ink);font-size:1.05rem;font-weight:500;line-height:1.4}
 
 .research{margin:clamp(32px,5vw,64px) 0 clamp(56px,8vw,104px);background:var(--teal) url(/patterns/azulejo-on-dark.svg) 0 0/96px 96px;color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,60px);display:grid;gap:18px;justify-items:start}
 .research h2{color:#fff;max-width:24ch}
@@ -243,7 +227,7 @@ main{overflow-x:clip}
 .whatsapp-float:hover span,.whatsapp-float:focus-visible span{max-width:11rem;opacity:1}
 
 /* ---------- Alto contraste ---------- */
-html.high-contrast .bento-card,html.high-contrast .fact,html.high-contrast .soon-note,html.high-contrast .empty-state,html.high-contrast .contact-card{border:2px solid #000}
+html.high-contrast .bento-card,html.high-contrast .soon-note,html.high-contrast .empty-state,html.high-contrast .contact-card{border:2px solid #000}
 html.high-contrast .bento-games,html.high-contrast .quote-band,html.high-contrast .research,html.high-contrast .contact-whatsapp{background-image:none;background-color:#000;color:#fff}
 html.high-contrast .bento-games h3,html.high-contrast .research h2{color:#fff}
 html.high-contrast a:not(.button){text-decoration:underline}
@@ -262,7 +246,6 @@ html.high-contrast a:not(.button){text-decoration:underline}
   .bento{grid-template-columns:1fr;grid-template-rows:none}
   .bento-games{grid-row:auto;min-height:340px}
   .cta-band{grid-template-columns:1fr}
-  .facts{grid-template-columns:repeat(2,1fr)}
   .contact-grid,.admin-actions{grid-template-columns:1fr}
   .footer-top{grid-template-columns:1fr 1fr}
   .footer-about{grid-column:span 2}
@@ -291,3 +274,4 @@ html.high-contrast a:not(.button){text-decoration:underline}
 .material-row-static{grid-template-columns:auto 1fr}
 html.high-contrast .about-quote{border:2px solid #000;border-left-width:6px}
 html.high-contrast .about-tiles{display:none}
+html.high-contrast .hero-tiles{display:none}

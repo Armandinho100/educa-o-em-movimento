@@ -1,4 +1,4 @@
-# Educação em Movimento
+# Matemática em Movimento
 
 Projeto inicial profissional em React + TypeScript + Vite, com identidade editorial acadêmica, rotas, páginas institucionais, widget VLibras e integração opcional com Supabase.
 
@@ -40,7 +40,7 @@ insert into public.admin_users (user_id) select id from auth.users where email =
 - Vídeos reais em Libras e legendas revisadas.
 - Textos e produtos aprovados pela professora.
 - Preços, links de pagamento e política de entrega.
-- Jogos: nenhum publicado por enquanto; a seção `/jogos` mostra um aviso de "em preparação".
+- Jogos: nenhum publicado por enquanto; a página `/atividades` (que também atende `/jogos` e `/materiais`) mostra um aviso de "em preparação".
 
 ## Acessibilidade
 - Navegação por teclado e foco visível.

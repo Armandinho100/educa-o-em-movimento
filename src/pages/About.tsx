@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { profile, education, facts, lattes } from '../content'
+import { profile, lattes } from '../content'
 
 export default function About() {
   return <div className="container">
@@ -25,30 +25,6 @@ export default function About() {
         </div>
         <blockquote className="about-quote">{profile.bioQuote}</blockquote>
       </div>
-    </section>
-
-    <section className="section-tight">
-      <div className="section-heading">
-        <h2>Formação acadêmica</h2>
-        <p>Registrada no Currículo Lattes, atualizado em {lattes.updatedAt}.</p>
-      </div>
-      <ol className="timeline">
-        {education.map(item => <li className="timeline-item" key={item.title}>
-          <span className="timeline-year">{item.year}</span>
-          <h3>{item.title}</h3>
-          <p>{item.institution}</p>
-        </li>)}
-      </ol>
-    </section>
-
-    <section className="section-tight">
-      <div className="section-heading">
-        <h2>Percurso em números</h2>
-        <p>Indicadores extraídos dos registros do Currículo Lattes. Não representam avaliação de qualidade.</p>
-      </div>
-      <dl className="facts">
-        {facts.map(f => <div className="fact" key={f.label}><dt>{f.label}</dt><dd>{f.number}</dd></div>)}
-      </dl>
     </section>
 
     <section className="research">

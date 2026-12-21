@@ -1,16 +1,17 @@
-import { ArrowUpRight, BookOpen, FileText, Gamepad2, GraduationCap, MapPin } from 'lucide-react'
+import { ArrowUpRight, BookOpen, GraduationCap, Instagram, MapPin, Puzzle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SectionHeading from '../components/SectionHeading'
+import { profile } from '../content'
 
 export default function Home() {
   return <>
     <section className="container hero">
       <div className="hero-copy">
         <h1>Aprender é abrir caminhos para todos.</h1>
-        <p className="hero-intro">Jogos, materiais e reflexões sobre educação inclusiva, Libras e educação de surdos, criados pela professora Ana Claudia.</p>
+        <p className="hero-intro">Jogos, materiais e reflexões sobre Matemática, Libras e educação de surdos, criados pela professora Ana Claudia.</p>
         <div className="hero-actions">
           <Link to="/sobre" className="button button-primary">Conhecer a professora</Link>
-          <Link to="/materiais" className="button button-outline">Ver os materiais</Link>
+          <Link to="/atividades" className="button button-outline">Ver as atividades</Link>
         </div>
       </div>
       <div className="hero-visual">
@@ -29,25 +30,16 @@ export default function Home() {
     <section className="section container">
       <SectionHeading title="Um espaço para ensinar e aprender de outras formas" description="A experiência da sala de aula se encontra com a pesquisa e com os recursos digitais."/>
       <div className="bento">
-        <Link to="/jogos" className="bento-card bento-games">
-          <Gamepad2 size={32}/>
+        <Link to="/atividades" className="bento-card bento-games">
+          <Puzzle size={32}/>
           <div>
-            <h3>Jogos e atividades interativas</h3>
-            <p>Atividades digitais para praticar e explorar conteúdos de outras formas. Novidades em breve.</p>
+            <h3>Atividades e materiais</h3>
+            <p>Jogos e recursos para apoiar quem ensina e quem aprende. As primeiras atividades estão em preparação.</p>
           </div>
           <span className="card-go" aria-hidden="true"><ArrowUpRight size={22}/></span>
-          <span className="card-label">Conhecer o espaço</span>
+          <span className="card-label">Ver as atividades</span>
         </Link>
-        <Link to="/materiais" className="bento-card bento-materials">
-          <FileText size={28}/>
-          <div>
-            <h3>Materiais pedagógicos</h3>
-            <p>Recursos para apoiar quem ensina e quem aprende, com versões gratuitas.</p>
-          </div>
-          <span className="card-go" aria-hidden="true"><ArrowUpRight size={20}/></span>
-          <span className="card-label">Ver os materiais</span>
-        </Link>
-        <Link to="/novidades" className="bento-card bento-journal">
+        <Link to="/novidades" className="bento-card bento-materials">
           <BookOpen size={28}/>
           <div>
             <h3>Caderno de novidades</h3>
@@ -56,6 +48,15 @@ export default function Home() {
           <span className="card-go" aria-hidden="true"><ArrowUpRight size={20}/></span>
           <span className="card-label">Ler o caderno</span>
         </Link>
+        <a href={profile.instagram} target="_blank" rel="noreferrer" className="bento-card bento-journal">
+          <Instagram size={28}/>
+          <div>
+            <h3>Acompanhe no Instagram</h3>
+            <p>Bastidores e novidades do trabalho no dia a dia.</p>
+          </div>
+          <span className="card-go" aria-hidden="true"><ArrowUpRight size={20}/></span>
+          <span className="card-label">@ana.claudiarocha</span>
+        </a>
       </div>
     </section>
 
@@ -68,6 +69,5 @@ export default function Home() {
         </div>
       </div>
     </section>
-
   </>
 }
