@@ -325,3 +325,312 @@ html.high-contrast .f-leader{border-bottom-color:#000}
   .formacao-list li{grid-template-columns:1fr auto}
   .f-leader{display:none}
 }
+
+/* ============================================================
+   REFINAMENTO VISUAL — escala tipográfica, ritmo e alinhamento
+   ============================================================ */
+:root {
+  --display: "DM Serif Display", Georgia, serif;
+  --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --content-width: 1120px;
+  --gutter: clamp(22px, 5vw, 64px);
+  --space-section: clamp(84px, 10vw, 132px);
+  --ink: #183235;
+  --muted: #58696a;
+  --chalk: #f7f9f8;
+  --line: #dce5e2;
+  --shadow: 0 18px 48px -30px rgba(10, 55, 57, .28);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-size: 16px;
+  line-height: 1.72;
+  letter-spacing: -.012em;
+}
+.container,
+.header-inner {
+  width: min(var(--content-width), calc(100% - var(--gutter) * 2));
+}
+p { max-width: 68ch; }
+h1, h2, h3 {
+  letter-spacing: -.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.button {
+  min-height: 48px;
+  padding-inline: 23px;
+  font-size: .94rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  transition: transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease;
+}
+.button:hover { transform: translateY(-2px); }
+.site-header {
+  background: rgba(247, 249, 248, .92);
+  border-bottom-color: rgba(18, 54, 55, .08);
+}
+.header-inner { height: 76px; }
+.brand { gap: 13px; }
+.brand-mark { width: 40px; height: 40px; background-size: 40px; }
+.brand-text { gap: 5px; }
+.brand-text strong { font-size: 1.02rem; letter-spacing: -.02em; }
+.brand-text small { font-size: .75rem; }
+.main-nav { gap: 8px; }
+.main-nav>a:not(.button) {
+  padding: 10px 12px;
+  font-size: .88rem;
+}
+.main-nav .nav-cta { margin-left: 12px; min-height: 42px; }
+
+/* Hero: duas colunas equilibradas, sem texto comprimido. */
+.hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+  gap: clamp(56px, 8vw, 112px);
+  padding-block: clamp(76px, 9vw, 116px) clamp(88px, 10vw, 128px);
+}
+.hero-copy { max-width: 590px; }
+.hero h1 {
+  max-width: 11.5ch;
+  margin-bottom: 25px;
+  font-size: clamp(3rem, 5.1vw, 4.65rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+.hero-intro {
+  max-width: 39rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+  line-height: 1.8;
+}
+.hero-actions { gap: 12px; margin-top: 32px; }
+.hero-visual { max-width: 455px; }
+.hero-photo { border-radius: 26px 26px 112px 26px; }
+.hero-chip {
+  padding: 11px 16px;
+  font-size: .82rem;
+  box-shadow: 0 12px 30px -18px rgba(10, 55, 57, .4);
+}
+.hero-chip-a { left: -34px; bottom: 104px; }
+.hero-chip-b { left: 22px; bottom: 44px; }
+.tile-strip { height: 34px; background-size: 34px 34px; }
+
+/* Seções: mesma cadência vertical e cabeçalhos com largura controlada. */
+.section { padding-block: var(--space-section); }
+.section-heading {
+  max-width: 660px;
+  gap: 16px;
+  margin-bottom: clamp(38px, 5vw, 58px);
+}
+.section-heading h2,
+.research h2 {
+  max-width: 19ch;
+  font-size: clamp(2.05rem, 3.4vw, 2.8rem);
+  line-height: 1.13;
+  letter-spacing: -.03em;
+}
+.section-heading p {
+  max-width: 56ch;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Bento: grade com proporções mais intencionais e conteúdo alinhado. */
+.bento {
+  grid-template-columns: 1.12fr .88fr;
+  grid-template-rows: repeat(2, minmax(218px, 1fr));
+  gap: 18px;
+}
+.bento-card {
+  padding: clamp(26px, 3vw, 38px);
+  gap: 24px;
+  border-radius: 24px;
+}
+.bento-card > svg { width: 25px; height: 25px; }
+.bento-card h3 {
+  margin-bottom: 12px;
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  line-height: 1.16;
+}
+.bento-card p { max-width: 38ch; font-size: .94rem; line-height: 1.75; }
+.bento-games { min-height: 458px; }
+.bento-games h3 { max-width: 12ch; font-size: clamp(2rem, 3vw, 2.55rem); }
+.bento-games p { font-size: 1rem; }
+.card-go { top: 22px; right: 22px; width: 42px; height: 42px; }
+.card-label { font-size: .9rem; }
+
+/* Citação e chamada: mais respiro, menos largura de leitura. */
+.quote-band { padding-block: clamp(78px, 9vw, 112px); }
+.quote-inner { max-width: 900px; }
+.quote-band blockquote {
+  max-width: 25ch;
+  margin-bottom: 34px;
+  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  line-height: 1.3;
+}
+.quote-foot p { font-size: .88rem; line-height: 1.7; }
+.cta-wrap { padding-block: 0 clamp(76px, 9vw, 112px); }
+.cta-band {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 42px;
+  padding: clamp(34px, 5vw, 58px);
+  border-radius: 28px;
+}
+.cta-band h2 {
+  max-width: 22ch;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  line-height: 1.16;
+}
+
+/* Páginas internas: topo e conteúdo com o mesmo eixo. */
+.page-head {
+  padding-block: clamp(68px, 8vw, 100px) 46px;
+  gap: 17px;
+}
+.page-head h1 {
+  max-width: 16ch;
+  font-size: clamp(2.65rem, 4.8vw, 3.8rem);
+  line-height: 1.08;
+}
+.page-head p { max-width: 58ch; font-size: 1.04rem; line-height: 1.8; }
+.about-lead {
+  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+  gap: clamp(56px, 8vw, 104px);
+  padding-block: clamp(76px, 9vw, 112px);
+}
+.about-visual { max-width: 360px; }
+.about-photo { border-radius: 24px 24px 100px 24px; }
+.about-text { max-width: 620px; gap: 22px; }
+.about-headline { max-width: 17ch; font-size: clamp(2.2rem, 3.6vw, 3.1rem); line-height: 1.12; }
+.about-lede { font-size: clamp(1.12rem, 1.7vw, 1.3rem); line-height: 1.6; }
+.about-blocks { gap: 16px; }
+.about-block { font-size: .98rem; line-height: 1.85; }
+.about-section { margin-block: clamp(70px, 8vw, 104px); }
+.about-section .section-heading { margin-bottom: 34px; }
+.about-cards { gap: 18px; }
+.about-card { padding: 30px; border-radius: 22px; }
+.audience-list { gap: 18px; }
+.audience { padding: 26px; border-radius: 18px; }
+.about-azulejo { margin-block: 72px; border-radius: 24px; overflow: hidden; }
+.about-section-last { margin-bottom: 90px; }
+.soon-note, .empty-state {
+  margin: 26px 0 clamp(76px, 9vw, 112px);
+  padding: clamp(30px, 5vw, 56px);
+  border-radius: 22px;
+}
+.material-list { gap: 18px; margin-bottom: 80px; }
+.material-row { padding: 28px 32px; gap: 24px; border-radius: 20px; }
+.contact-grid { gap: 18px; margin-bottom: 88px; }
+.contact-card { border-radius: 22px; }
+.admin-page { padding-bottom: 88px; }
+
+/* Rodapé: grade consistente com o container do restante do site. */
+.footer-top {
+  grid-template-columns: minmax(0, 1.5fr) minmax(130px, .7fr) minmax(180px, .9fr);
+  gap: clamp(30px, 5vw, 72px);
+  padding-block: 54px 44px;
+}
+.footer-about p { max-width: 34ch; font-size: .88rem; line-height: 1.8; }
+.footer-links { gap: 12px; }
+.footer-links h3 { font-size: .86rem; letter-spacing: .04em; }
+.footer-links a { font-size: .88rem; }
+.footer-bottom { padding-block: 22px 28px; font-size: .78rem; }
+
+/* Preferências de acessibilidade preservadas. */
+html.large-text body { font-size: 1.0625rem; }
+html.large-text .hero h1 { font-size: clamp(3.1rem, 5.4vw, 4.85rem); }
+html.high-contrast .site-header { background: #fff; }
+
+/* Tablet */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .82fr);
+    gap: 46px;
+    padding-block: 72px 88px;
+  }
+  .hero h1 { font-size: clamp(2.8rem, 5.6vw, 4rem); }
+  .hero-visual { max-width: 390px; }
+  .about-lead { grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); gap: 42px; }
+  .about-visual { max-width: 290px; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .bento-games { grid-row: span 2; min-height: 450px; }
+  .bento-card { padding: 26px; }
+  .bento-materials, .bento-journal { min-height: 210px; }
+}
+@media (max-width: 760px) {
+  .hero, .about-lead { grid-template-columns: 1fr; }
+  .hero { gap: 54px; padding-block: 64px 76px; }
+  .hero-copy { max-width: 640px; }
+  .hero h1 { max-width: 12ch; font-size: clamp(2.85rem, 9vw, 4.1rem); }
+  .hero-visual { justify-self: center; width: min(100%, 420px); margin-inline: 20px; }
+  .about-lead { gap: 46px; }
+  .about-visual-col { justify-items: center; }
+  .about-visual { max-width: 330px; }
+  .about-text { max-width: 680px; }
+  .bento { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .bento-games { grid-row: auto; min-height: 360px; }
+  .bento-materials, .bento-journal { min-height: 220px; }
+  .cta-band { grid-template-columns: 1fr; gap: 26px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-about { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  :root { --gutter: 22px; --space-section: 76px; }
+  body { font-size: 15px; }
+  .header-inner { height: 68px; }
+  .main-nav { top: 68px; }
+  .brand-mark { width: 36px; height: 36px; background-size: 36px; }
+  .brand-text strong { font-size: .94rem; }
+  .hero { padding-block: 56px 68px; gap: 46px; }
+  .hero h1 { margin-bottom: 20px; font-size: clamp(2.65rem, 11vw, 3.45rem); }
+  .hero-intro { font-size: .98rem; line-height: 1.78; }
+  .hero-actions { margin-top: 26px; gap: 10px; }
+  .hero-actions .button { width: 100%; }
+  .hero-visual { max-width: 360px; }
+  .hero-photo { border-radius: 20px 20px 82px 20px; }
+  .hero-chip { padding: 9px 12px; font-size: .72rem; gap: 7px; }
+  .hero-chip-a { left: -12px; bottom: 90px; }
+  .hero-chip-b { left: 12px; bottom: 38px; }
+  .tile-strip { height: 26px; background-size: 26px 26px; }
+  .section-heading { margin-bottom: 30px; }
+  .section-heading h2 { font-size: clamp(1.9rem, 8vw, 2.35rem); }
+  .section-heading p { font-size: .94rem; }
+  .bento-card { min-height: 210px; padding: 26px; border-radius: 20px; }
+  .bento-games { min-height: 350px; }
+  .bento-games h3 { font-size: 2.1rem; }
+  .quote-band { padding-block: 68px; }
+  .quote-band blockquote { font-size: clamp(1.65rem, 7vw, 2.1rem); }
+  .quote-foot { align-items: flex-start; }
+  .cta-wrap { padding-bottom: 70px; }
+  .cta-band { padding: 30px 26px; border-radius: 22px; }
+  .cta-band h2 { font-size: 1.8rem; }
+  .cta-actions .button { width: 100%; }
+  .page-head { padding-block: 58px 34px; gap: 14px; }
+  .page-head h1 { font-size: clamp(2.35rem, 9vw, 3rem); }
+  .page-head p { font-size: .96rem; }
+  .about-lead { padding-block: 58px 70px; }
+  .about-headline { font-size: 2.15rem; }
+  .about-lede { font-size: 1.08rem; }
+  .about-section { margin-block: 64px; }
+  .about-card { padding: 24px; }
+  .about-azulejo { margin-block: 58px; }
+  .material-row { grid-template-columns: 1fr; padding: 24px; gap: 16px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 30px 22px; padding-block: 42px 34px; }
+  .footer-about { grid-column: span 2; }
+  .footer-bottom { font-size: .74rem; }
+}
+@media (max-width: 380px) {
+  .brand-text strong { font-size: .84rem; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero-chip-a { left: -6px; }
+  .hero-chip-b { left: 6px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-about { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
