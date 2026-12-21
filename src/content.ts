@@ -13,8 +13,12 @@ export const profile = {
   whatsapp: import.meta.env.VITE_WHATSAPP || '5598987898237'
 }
 
-export const lattes = {
-  url: 'https://lattes.cnpq.br/5842005512482286'
-}
+// Formação: aparece apenas dentro da aba recolhida "Formação", na página Sobre.
+export const formacao = [
+  { title: 'Mestrado Profissional em Educação Inclusiva', where: 'UEMA', year: '2025–2026' },
+  { title: 'Licenciatura em Matemática', where: 'UNIASSELVI', year: '2024' },
+  { title: 'Licenciatura em Letras/Libras', where: 'UFMA', year: '2015–2019' },
+  { title: 'Pedagogia', where: 'UVA', year: '2003–2006' }
+]
 
 export const initialMaterials: { title: string; description: string; category: string; free: boolean }[] = []

@@ -137,7 +137,7 @@ main{overflow-x:clip}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
 .eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--saffron)}
 .about-hero{display:grid;gap:20px;justify-items:start;padding-block:clamp(48px,8vw,104px) clamp(36px,5vw,64px)}
-.about-hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);line-height:1.02;letter-spacing:-.015em;max-width:17ch}
+.about-hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);line-height:1.02;letter-spacing:-.015em;max-width:19ch;text-wrap:balance}
 .about-hero p{color:var(--muted);font-size:1.2rem;max-width:36rem}
 .about-lead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,7vw,104px);align-items:start;padding-block:0 clamp(48px,7vw,88px)}
 .about-visual{position:relative;max-width:340px;width:100%;isolation:isolate}
@@ -275,3 +275,58 @@ html.high-contrast a:not(.button){text-decoration:underline}
 html.high-contrast .about-quote{border:2px solid #000;border-left-width:6px}
 html.high-contrast .about-tiles{display:none}
 html.high-contrast .hero-tiles{display:none}
+
+/* Sobre: princípios, trabalho, azulejos, público e formação */
+.about-section{padding-block:clamp(36px,5vw,64px)}
+.about-section-last{padding-bottom:clamp(56px,8vw,104px)}
+.about-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.about-card{display:grid;gap:12px;align-content:start;padding:28px;border-radius:var(--r-md)}
+.about-card h3{font-size:1.35rem;line-height:1.25}
+.about-card p{color:var(--ink);line-height:1.65}
+.about-card-1{background:var(--sky)}
+.about-card-2{background:var(--mint)}
+.about-card-3{background:var(--sun)}
+.about-card-plain{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.about-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.75);color:var(--teal);margin-bottom:4px}
+.about-card-plain .about-ico{background:var(--mint)}
+.about-azulejo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,80px);align-items:center;padding-block:clamp(36px,5vw,64px)}
+.about-swatch{height:clamp(180px,22vw,260px);border-radius:var(--r-lg);background:url(/patterns/azulejo-color.svg) 0 0/64px 64px;opacity:.5;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 100%);mask-image:linear-gradient(90deg,#000 30%,transparent 100%)}
+.about-azulejo-text{display:grid;gap:14px;max-width:34rem}
+.about-azulejo-text h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.about-azulejo-text p{color:var(--muted);font-size:1.1rem;line-height:1.7}
+.audience-list{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px)}
+.audience{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:2px solid var(--line)}
+.audience h3{font-size:1.35rem}
+.audience p{color:var(--muted);line-height:1.65}
+.audience .text-link{justify-self:start;margin-top:4px}
+/* Aba "Formação" recolhida */
+.formacao{max-width:44rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.formacao summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;cursor:pointer;border-radius:8px}
+.formacao summary::-webkit-details-marker{display:none}
+.formacao-label{font:400 1.35rem/1 var(--display);color:var(--teal)}
+.formacao-toggle{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem}
+.f-dots{display:flex;gap:5px;align-items:center;padding:9px 12px;border-radius:999px;background:var(--sky)}
+.f-dots i{width:6px;height:6px;border-radius:50%;background:var(--cobalt);transition:transform .25s}
+.formacao summary:hover .f-dots i:nth-child(2){transform:translateY(-3px)}
+.f-hide,.formacao[open] .f-show{display:none}
+.formacao[open] .f-hide{display:inline}
+.formacao[open] .f-dots i{transform:none;background:var(--teal)}
+.formacao-list{list-style:none;margin:0;padding:4px 4px 24px;display:grid;gap:18px}
+.formacao-list li{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:12px}
+.f-title{display:grid;gap:2px;font-weight:500;color:var(--ink)}
+.f-title small{font-weight:400;font-size:.875rem;color:var(--muted)}
+.f-leader{align-self:end;height:1px;margin-bottom:.45em;border-bottom:2px dotted var(--line)}
+.f-year{font-size:.95rem;color:var(--cobalt);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+html.high-contrast .about-swatch{display:none}
+html.high-contrast .about-card,html.high-contrast .f-dots{background:#fff;box-shadow:inset 0 0 0 2px #000}
+html.high-contrast .f-dots i{background:#000}
+html.high-contrast .f-leader{border-bottom-color:#000}
+@media(max-width:900px){
+  .about-cards,.audience-list{grid-template-columns:1fr}
+  .about-azulejo{grid-template-columns:1fr}
+  .about-swatch{height:120px;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 100%)}
+}
+@media(max-width:480px){
+  .formacao-list li{grid-template-columns:1fr auto}
+  .f-leader{display:none}
+}
