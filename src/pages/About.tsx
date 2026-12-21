@@ -1,4 +1,4 @@
-import { Eye, Hand, Pencil, Puzzle, School, Search } from 'lucide-react'
+import { Eye, Hand, Instagram, Pencil, Puzzle, School, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { profile, formacao } from '../content'
 
@@ -22,27 +22,33 @@ const audiences = [
 
 export default function About() {
   return <div className="container">
-    <header className="about-hero">
-      <span className="eyebrow">Sobre</span>
-      <h1>Matemática que se vê, se sinaliza e se entende</h1>
-      <p>Um espaço criado por Ana Claudia para aproximar a Matemática, a Libras e a sala de aula.</p>
-    </header>
-
-    <section className="about-lead" aria-labelledby="about-greeting">
-      <div className="about-visual">
-        <div className="about-tiles" aria-hidden="true"/>
-        <div className="about-photo">
-          <span className="photo-fallback" aria-hidden="true">AC</span>
-          <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
+    <section className="about-lead about-lead-top" aria-labelledby="about-headline">
+      <div className="about-visual-col">
+        <div className="about-visual">
+          <div className="about-tiles" aria-hidden="true"/>
+          <div className="about-photo">
+            <span className="photo-fallback" aria-hidden="true">AC</span>
+            <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
+          </div>
         </div>
+        <a className="about-ig-pill" href={profile.instagram} target="_blank" rel="noreferrer">
+          <Instagram size={16} aria-hidden="true"/>
+          <span>instagram.com/matematica_movimento</span>
+        </a>
       </div>
+
       <div className="about-text">
-        <h2 id="about-greeting" className="about-greeting">Olá, sou Ana Claudia.</h2>
+        <span className="eyebrow">Sobre</span>
+        <h1 id="about-headline" className="about-headline">{profile.bioHeadline}</h1>
         <p className="about-lede">{profile.bioLead}</p>
         <div className="about-blocks">
           {profile.bioParagraphs.map(p => <p className="about-block" key={p}>{p}</p>)}
         </div>
-        <blockquote className="about-quote">{profile.bioQuote}</blockquote>
+        <div className="about-cta-row">
+          <a className="button button-outline about-ig-btn" href={profile.instagram} target="_blank" rel="noreferrer">
+            <Instagram size={18} aria-hidden="true"/> Acompanhe no Instagram {profile.instagramHandle}
+          </a>
+        </div>
       </div>
     </section>
 

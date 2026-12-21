@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Contrast, Instagram, Menu, MessageCircle, Type, X } from 'lucide-react'
+import { ArrowUpRight, Contrast, Instagram, Menu, Type, X } from 'lucide-react'
 import { profile } from './content'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -26,10 +26,10 @@ const titles: Record<string, string> = {
 
 const descriptions: Record<string, string> = {
   '/': 'Jogos, materiais e reflexões sobre Matemática, Libras e educação de surdos, por Ana Claudia.',
-  '/sobre': 'Pedagoga, licenciada em Letras-Libras e Matemática e mestre em Educação Inclusiva. Conheça a trajetória de Ana Claudia.',
+  '/sobre': 'Professora, pesquisadora e mestre em Educação Inclusiva. Conheça a trajetória de Ana Claudia.',
   '/atividades': 'Jogos e materiais pedagógicos para apoiar quem ensina e quem aprende.',
   '/novidades': 'Experiências, projetos e reflexões sobre educação inclusiva.',
-  '/contato': 'Fale com Ana Claudia sobre materiais, projetos e formação.'
+  '/contato': 'Fale com Ana Claudia sobre materiais, projetos e formação pelo Instagram.'
 }
 
 function setMeta(selector: string, content: string) {
@@ -93,7 +93,6 @@ export default function App() {
     savePref('em-contrast', next)
   }
 
-  const phone = profile.whatsapp.replace(/\D/g, '')
   const showCta = !['/admin', '/contato'].includes(location.pathname)
 
   return <div className="app">
@@ -134,8 +133,7 @@ export default function App() {
         <div className="cta-band">
           <h2 id="cta-title">Quer conversar sobre materiais, projetos ou formação?</h2>
           <div className="cta-actions">
-            <a className="button button-dark" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Chamar no WhatsApp</a>
-            <a className="button button-ghost" href={profile.instagram} target="_blank" rel="noreferrer"><Instagram size={18}/> Ver o Instagram</a>
+            <a className="button button-dark" href={profile.instagram} target="_blank" rel="noreferrer"><Instagram size={18}/> Acompanhar no Instagram</a>
           </div>
         </div>
       </section>}
@@ -159,6 +157,5 @@ export default function App() {
       <button className="tool-button" onClick={toggleContrast} aria-pressed={contrast} aria-label="Ativar alto contraste" title="Alto contraste"><Contrast size={20}/></button>
     </div>
     <VLibras/>
-    <a className="whatsapp-float" href={`https://wa.me/${phone}`} target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp" title="Vamos conversar"><MessageCircle size={22}/><span>Vamos conversar</span></a>
   </div>
 }

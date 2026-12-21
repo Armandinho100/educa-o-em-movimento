@@ -55,7 +55,7 @@ export default function Home() {
             <p>Bastidores e novidades do trabalho no dia a dia.</p>
           </div>
           <span className="card-go" aria-hidden="true"><ArrowUpRight size={20}/></span>
-          <span className="card-label">@ana.claudiarocha</span>
+          <span className="card-label">{profile.instagramHandle}</span>
         </a>
       </div>
     </section>
@@ -64,7 +64,7 @@ export default function Home() {
       <div className="container quote-inner">
         <blockquote>“Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.”</blockquote>
         <div className="quote-foot">
-          <p><strong>Ana Claudia</strong><br/>Pedagoga, licenciada em Letras-Libras e Matemática</p>
+          <p><strong>Ana Claudia</strong><br/>Mestre em Educação Inclusiva</p>
           <Link to="/sobre" className="button button-saffron">Ler a trajetória</Link>
         </div>
       </div>

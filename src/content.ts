@@ -1,24 +1,22 @@
 export const profile = {
   name: 'Ana Claudia',
-  role: 'Professora · Educação Inclusiva · Libras',
-  shortBio: 'Pedagoga, licenciada em Letras/Libras e Matemática, mestre em Educação Inclusiva e apaixonada pelo universo da educação.',
-  bioLead: 'Sou pedagoga, licenciada em Letras-Libras e Matemática, mestre em Educação Inclusiva e apaixonada pelo universo da educação.',
+  role: 'Professora · Pesquisadora · Mestre em Educação Inclusiva',
+  shortBio: 'Mestre em Educação Inclusiva, dedicada a criar pontes entre a Matemática, a Libras e a sala de aula.',
+  bioHeadline: 'Professora, pesquisadora e mestre em Educação Inclusiva.',
+  bioLead: 'Sou mestre em Educação Inclusiva, dedicada a criar pontes entre a Matemática, a Língua Brasileira de Sinais (Libras) e a sala de aula.',
   bioParagraphs: [
-    'Ao longo da minha trajetória, venho construindo experiências no ensino, na educação de surdos e na inclusão.',
-    'Neste espaço, compartilho um pouco da minha história, dos meus conhecimentos e dos materiais que desenvolvo com dedicação e amor pela educação.'
+    'Com atuação focada na educação de surdos e no ensino acessível, pesquiso e desenvolvo práticas pedagógicas que tornam os conceitos matemáticos visíveis, interativos e compreensíveis para todos os estudantes.',
+    'Acredito que aprender matemática é um direito de todos. Neste espaço, compartilho metodologias, jogos e materiais pensados para transformar a prática docente e abrir novos caminhos na aprendizagem inclusiva.'
   ],
   bioQuote: 'Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.',
   research: 'O ensino de Matemática: Libras e tecnologias digitais na educação de surdos em São Luís – MA.',
-  instagram: import.meta.env.VITE_INSTAGRAM || 'https://www.instagram.com/ana.claudiarocha/',
-  whatsapp: import.meta.env.VITE_WHATSAPP || '5598987898237'
+  instagram: import.meta.env.VITE_INSTAGRAM || 'https://www.instagram.com/matematica_movimento/',
+  instagramHandle: '@matematica_movimento'
 }
 
-// Formação: aparece apenas dentro da aba recolhida "Formação", na página Sobre.
+// Formação: exibe apenas o mestrado, dentro da aba recolhida "Formação", na página Sobre.
 export const formacao = [
-  { title: 'Mestrado Profissional em Educação Inclusiva', where: 'UEMA', year: '2025–2026' },
-  { title: 'Licenciatura em Matemática', where: 'UNIASSELVI', year: '2024' },
-  { title: 'Licenciatura em Letras/Libras', where: 'UFMA', year: '2015–2019' },
-  { title: 'Pedagogia', where: 'UVA', year: '2003–2006' }
+  { title: 'Mestrado Profissional em Educação Inclusiva', where: 'UEMA', year: '2025–2026' }
 ]
 
 export const initialMaterials: { title: string; description: string; category: string; free: boolean }[] = []
