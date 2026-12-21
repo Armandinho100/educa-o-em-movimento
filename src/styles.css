@@ -634,3 +634,273 @@ html.high-contrast .site-header { background: #fff; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ============================================================
+   APP-LIKE EXPERIENCE — layout, safe image bounds, motion, dock
+   ============================================================ */
+:root {
+  --chalk: #f5f7f4;
+  --paper: #fffefa;
+  --ink: #1b302e;
+  --muted: #596b66;
+  --line: #dce5df;
+  --teal: #164f47;
+  --teal-dark: #103b36;
+  --mint: #e2eee7;
+  --sky: #e9efed;
+  --sun: #f7edcf;
+  --saffron: #edbd55;
+  --shadow-soft: 0 16px 42px -28px rgba(16, 59, 54, .32);
+}
+html, body, #root, .app { min-height: 100%; width: 100%; max-width: 100%; }
+html { overflow-x: clip; scroll-padding-top: 92px; }
+body { overflow-x: clip; background: var(--chalk); }
+.app { position: relative; overflow-x: clip; }
+main { overflow-x: clip; }
+.container, .header-inner { min-width: 0; }
+
+/* Navegação com aparência de app: barra translúcida e borda delicada. */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(248, 250, 247, .88);
+  border-bottom: 1px solid rgba(22, 79, 71, .10);
+  box-shadow: 0 8px 28px -26px rgba(16, 59, 54, .42);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+.header-inner { height: 74px; }
+.main-nav>a:not(.button) { border-radius: 999px; }
+.main-nav>a:not(.button):hover { background: rgba(22,79,71,.07); }
+.main-nav .nav-cta { box-shadow: inset 0 0 0 1px rgba(22,79,71,.2); }
+
+/* Fundos em blocos suaves: contraste sem poluição visual. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  gap: clamp(34px, 6vw, 86px);
+  padding-block: clamp(66px, 8vw, 104px) clamp(76px, 9vw, 112px);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(42vw, 520px);
+  aspect-ratio: 1;
+  right: -13%;
+  top: 3%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220,235,225,.72), rgba(220,235,225,0) 68%);
+  pointer-events: none;
+}
+.hero-copy { min-width: 0; }
+.hero h1 { color: #164f47; max-width: 11ch; }
+.hero-visual {
+  justify-self: end;
+  width: min(100%, 455px);
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 28px;
+  overflow: visible;
+}
+.hero-photo {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 4.55;
+  overflow: hidden;
+  border-radius: 28px 28px 92px 28px;
+  background: #164f47;
+  box-shadow: 0 24px 64px -34px rgba(16,59,54,.55);
+  transform: translateZ(0);
+}
+.hero-photo img, .about-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.hero-chip { max-width: calc(100% - 20px); white-space: normal; }
+.hero-chip-a { left: clamp(8px, 2vw, 26px); bottom: 92px; }
+.hero-chip-b { left: clamp(18px, 4vw, 48px); bottom: 34px; }
+
+/* Substitui as antigas faixas estampadas por transições de cor discretas. */
+.tile-strip, .footer .tile-strip { display: none !important; }
+.bento-games {
+  background-color: #1b5b9a;
+  background-image: radial-gradient(circle at 85% 18%, rgba(255,255,255,.10), transparent 30%), linear-gradient(145deg, #245da0, #174b82 78%);
+}
+.bento-materials { background: #f7edcf; }
+.bento-journal { background: #e2eee7; }
+.quote-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(115deg, #103b36 0%, #164f47 58%, #1c5a50 100%);
+}
+.quote-band::after {
+  content: "“";
+  position: absolute;
+  z-index: -1;
+  right: clamp(16px, 9vw, 130px);
+  top: -100px;
+  color: rgba(255,255,255,.055);
+  font: 400 clamp(22rem, 42vw, 38rem)/1 var(--display);
+  pointer-events: none;
+}
+.cta-band {
+  background: linear-gradient(115deg, #f2c45e, #f6d783);
+  box-shadow: 0 18px 45px -32px rgba(111, 79, 19, .42);
+}
+
+/* Cartões com feedback tátil e foco consistente. */
+.bento-card, .about-card, .audience, .contact-card, .material-row {
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease, border-color .28s ease;
+}
+.bento-card:hover, .about-card:hover, .audience:hover, .contact-card:hover, .material-row:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 42px -30px rgba(16,59,54,.38);
+}
+.bento-card:focus-visible, .dock-link:focus-visible, .back-to-top:focus-visible { outline-offset: 4px; }
+
+/* Imagens nunca criam largura maior que a viewport nem escapam do quadro. */
+img, picture, video, svg { max-width: 100%; }
+.hero-visual, .about-visual-col, .about-visual, .hero-photo, .about-photo { min-width: 0; }
+.about-visual { width: min(100%, 360px); }
+.about-photo { width: 100%; overflow: hidden; }
+.about-tiles, .hero-tiles, .about-swatch { display: none !important; }
+
+/* Dock flutuante: atalhos reais para as áreas principais do site. */
+.app-dock {
+  position: fixed;
+  z-index: 45;
+  right: max(22px, env(safe-area-inset-right));
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px;
+  border: 1px solid rgba(220,229,223,.92);
+  border-radius: 24px;
+  background: rgba(255,254,250,.90);
+  box-shadow: 0 18px 48px -24px rgba(16,59,54,.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+.dock-link {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  width: 58px;
+  min-height: 54px;
+  padding: 7px 4px;
+  border-radius: 16px;
+  color: #58706a;
+  font-size: .61rem;
+  font-weight: 600;
+  line-height: 1.1;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+.dock-link:hover { color: var(--teal); background: #e8f0ea; transform: translateY(-2px); }
+.dock-link.active { color: #fff; background: var(--teal); box-shadow: 0 8px 18px -12px rgba(16,59,54,.8); }
+.dock-link span { white-space: nowrap; }
+.back-to-top {
+  position: fixed;
+  z-index: 46;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(220,229,223,.95);
+  border-radius: 50%;
+  color: var(--teal);
+  background: rgba(255,254,250,.94);
+  box-shadow: 0 12px 28px -18px rgba(16,59,54,.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background .2s ease, transform .2s ease;
+}
+.back-to-top:hover { background: var(--mint); transform: translateY(-2px); }
+
+/* Ferramentas de acessibilidade ficam separadas do dock. */
+.access-tools {
+  right: max(78px, calc(env(safe-area-inset-right) + 78px));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: none;
+  border-radius: 18px;
+}
+
+/* Entrada suave ao rolar, sem bloquear conteúdo em leitores sem observer. */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.25,1); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+.bento-card[data-reveal]:nth-child(2) { transition-delay: .08s; }
+.bento-card[data-reveal]:nth-child(3) { transition-delay: .16s; }
+
+.footer-accent { height: 5px; background: linear-gradient(90deg, #edbd55, #dcebe2 45%, #164f47); }
+.footer { background: #103b36; padding-bottom: 86px; }
+
+/* Mobile: navegação inferior como aplicativo, com área segura para gestos. */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 78px; }
+  .hero { grid-template-columns: minmax(0,1fr); overflow: clip; }
+  .hero::before { width: 92vw; right: -42%; top: 35%; }
+  .hero-visual {
+    justify-self: center;
+    width: min(100%, 390px);
+    max-width: 390px;
+    margin: 0;
+    padding: 0 12px 26px;
+    overflow: hidden;
+  }
+  .hero-photo { width: 100%; border-radius: 24px 24px 76px 24px; }
+  .hero-chip-a { left: 16px; bottom: 86px; }
+  .hero-chip-b { left: 28px; bottom: 30px; }
+  .app-dock {
+    left: 50%; right: auto;
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(calc(100% - 24px), 430px);
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2px;
+    padding: 7px 8px;
+    border-radius: 21px;
+  }
+  .dock-link { flex: 1; width: auto; min-width: 0; min-height: 52px; font-size: .58rem; }
+  .back-to-top {
+    right: 16px;
+    bottom: calc(max(82px, env(safe-area-inset-bottom) + 72px));
+    transform: none;
+  }
+  .back-to-top:hover { transform: translateY(-2px); }
+  .access-tools {
+    right: 16px;
+    bottom: calc(max(136px, env(safe-area-inset-bottom) + 126px));
+    transform: none;
+    border-radius: 16px;
+  }
+  .footer { padding-bottom: max(96px, calc(env(safe-area-inset-bottom) + 90px)); }
+  .cta-wrap { padding-bottom: 52px; }
+}
+@media (max-width: 390px) {
+  .dock-link { font-size: .53rem; }
+  .dock-link svg { width: 17px; height: 17px; }
+  .hero-chip { font-size: .68rem; padding: 8px 10px; }
+  .access-tools { right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .bento-card, .about-card, .audience, .contact-card, .material-row { transition: none; }
+}
+html.high-contrast .app-dock, html.high-contrast .back-to-top { background: #fff; border: 2px solid #000; color: #000; }
+html.high-contrast .dock-link.active { background: #000; color: #fff; }

@@ -22,10 +22,9 @@ const audiences = [
 
 export default function About() {
   return <div className="container">
-    <section className="about-lead about-lead-top" aria-labelledby="about-headline">
+    <section className="about-lead about-lead-top" aria-labelledby="about-headline" data-reveal>
       <div className="about-visual-col">
         <div className="about-visual">
-          <div className="about-tiles" aria-hidden="true"/>
           <div className="about-photo">
             <span className="photo-fallback" aria-hidden="true">AC</span>
             <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
@@ -52,7 +51,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="about-section" aria-labelledby="beliefs-title">
+    <section className="about-section" aria-labelledby="beliefs-title" data-reveal>
       <div className="section-heading"><h2 id="beliefs-title">Em que eu acredito</h2></div>
       <div className="about-cards">
         {beliefs.map((b, i) => <article className={`about-card about-card-${i + 1}`} key={b.title}>
@@ -63,7 +62,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="about-section" aria-labelledby="work-title">
+    <section className="about-section" aria-labelledby="work-title" data-reveal>
       <div className="section-heading"><h2 id="work-title">Como eu trabalho</h2></div>
       <div className="about-cards">
         {work.map(w => <article className="about-card about-card-plain" key={w.title}>
@@ -74,15 +73,8 @@ export default function About() {
       </div>
     </section>
 
-    <section className="about-azulejo" aria-labelledby="tiles-title">
-      <div className="about-swatch" aria-hidden="true"/>
-      <div className="about-azulejo-text">
-        <h2 id="tiles-title">Por que azulejos?</h2>
-        <p>Os azulejos de São Luís cobrem fachadas inteiras com simetria, repetição e rotação. É Matemática que já mora na cidade, e a marca deste espaço existe para lembrar isso.</p>
-      </div>
-    </section>
 
-    <section className="about-section" aria-labelledby="who-title">
+    <section className="about-section" aria-labelledby="who-title" data-reveal>
       <div className="section-heading"><h2 id="who-title">Para quem é este espaço</h2></div>
       <div className="audience-list">
         {audiences.map(a => <div className="audience" key={a.title}>
@@ -93,7 +85,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="about-section about-section-last">
+    <section className="about-section about-section-last" data-reveal>
       <details className="formacao">
         <summary>
           <span className="formacao-label">Formação</span>

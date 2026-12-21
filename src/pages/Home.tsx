@@ -5,7 +5,7 @@ import { profile } from '../content'
 
 export default function Home() {
   return <>
-    <section className="container hero">
+    <section className="container hero" data-reveal>
       <div className="hero-copy">
         <h1>Aprender é abrir caminhos para todos.</h1>
         <p className="hero-intro">Jogos, materiais e reflexões sobre Matemática, Libras e educação de surdos, criados pela professora Ana Claudia.</p>
@@ -15,7 +15,6 @@ export default function Home() {
         </div>
       </div>
       <div className="hero-visual">
-        <div className="hero-tiles" aria-hidden="true"/>
         <div className="hero-photo">
           <span className="photo-fallback" aria-hidden="true">AC</span>
           <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia, professora" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
@@ -25,12 +24,11 @@ export default function Home() {
       </div>
     </section>
 
-    <div className="tile-strip" aria-hidden="true"/>
 
-    <section className="section container">
+    <section className="section container home-discover" data-reveal>
       <SectionHeading title="Um espaço para ensinar e aprender de outras formas" description="A experiência da sala de aula se encontra com a pesquisa e com os recursos digitais."/>
       <div className="bento">
-        <Link to="/atividades" className="bento-card bento-games">
+        <Link to="/atividades" className="bento-card bento-games" data-reveal>
           <Puzzle size={32}/>
           <div>
             <h3>Atividades e materiais</h3>
@@ -39,7 +37,7 @@ export default function Home() {
           <span className="card-go" aria-hidden="true"><ArrowUpRight size={22}/></span>
           <span className="card-label">Ver as atividades</span>
         </Link>
-        <Link to="/novidades" className="bento-card bento-materials">
+        <Link to="/novidades" className="bento-card bento-materials" data-reveal>
           <BookOpen size={28}/>
           <div>
             <h3>Caderno de novidades</h3>
@@ -48,7 +46,7 @@ export default function Home() {
           <span className="card-go" aria-hidden="true"><ArrowUpRight size={20}/></span>
           <span className="card-label">Ler o caderno</span>
         </Link>
-        <a href={profile.instagram} target="_blank" rel="noreferrer" className="bento-card bento-journal">
+        <a href={profile.instagram} target="_blank" rel="noreferrer" className="bento-card bento-journal" data-reveal>
           <Instagram size={28}/>
           <div>
             <h3>Acompanhe no Instagram</h3>
@@ -60,7 +58,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="quote-band">
+    <section className="quote-band" data-reveal>
       <div className="container quote-inner">
         <blockquote>“Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.”</blockquote>
         <div className="quote-foot">

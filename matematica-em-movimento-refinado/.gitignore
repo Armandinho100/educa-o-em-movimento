@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+repomix-output.xml
+*.tsbuildinfo
+.DS_Store
+.vercel
