@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowUp, ArrowUpRight, BookOpen, Contrast, House, Instagram, Menu, MessageCircle, Puzzle, Type, UserRound, X } from 'lucide-react'
+import { ArrowUpRight, Contrast, Instagram, Menu, Type, X } from 'lucide-react'
 import { profile } from './content'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -82,25 +82,6 @@ export default function App() {
     document.documentElement.classList.toggle('high-contrast', contrast)
   }, [largeText, contrast])
 
-  // Revelações discretas ao entrar na área visível; respeita a preferência por menos movimento.
-  useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]')
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      nodes.forEach(node => node.classList.add('is-visible'))
-      return
-    }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
-    nodes.forEach(node => observer.observe(node))
-    return () => observer.disconnect()
-  }, [location.pathname])
-
   function toggleLargeText() {
     const next = !largeText
     setLargeText(next)
@@ -159,7 +140,7 @@ export default function App() {
     </main>
 
     <footer className="footer">
-      <div className="footer-accent" aria-hidden="true"/>
+      <div className="tile-strip" aria-hidden="true"/>
       <div className="container footer-top">
         <div className="footer-about">
           <Brand footer/>
@@ -170,17 +151,6 @@ export default function App() {
       </div>
       <div className="container footer-bottom"><span>© {new Date().getFullYear()} Ana Claudia</span><Link to="/admin">Área administrativa</Link></div>
     </footer>
-
-    {location.pathname !== '/admin' && <>
-      <nav className="app-dock" aria-label="Atalhos rápidos">
-        <NavLink to="/" aria-label="Início" title="Início" className={({isActive}) => isActive ? 'dock-link active' : 'dock-link'}><House size={19}/><span>Início</span></NavLink>
-        <NavLink to="/sobre" aria-label="Sobre" title="Sobre" className={({isActive}) => isActive ? 'dock-link active' : 'dock-link'}><UserRound size={19}/><span>Sobre</span></NavLink>
-        <NavLink to="/atividades" aria-label="Atividades" title="Atividades" className={({isActive}) => isActive ? 'dock-link active' : 'dock-link'}><Puzzle size={19}/><span>Atividades</span></NavLink>
-        <NavLink to="/novidades" aria-label="Caderno" title="Caderno" className={({isActive}) => isActive ? 'dock-link active' : 'dock-link'}><BookOpen size={19}/><span>Caderno</span></NavLink>
-        <NavLink to="/contato" aria-label="Contato" title="Contato" className={({isActive}) => isActive ? 'dock-link active' : 'dock-link'}><MessageCircle size={19}/><span>Contato</span></NavLink>
-      </nav>
-      <button className="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo" onClick={() => window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})}><ArrowUp size={19}/></button>
-    </>}
 
     <div className="access-tools" role="group" aria-label="Ferramentas de acessibilidade">
       <button className="tool-button" onClick={toggleLargeText} aria-pressed={largeText} aria-label="Aumentar o tamanho do texto" title="Aumentar o texto"><Type size={20}/></button>

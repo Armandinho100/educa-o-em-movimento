@@ -10,13 +10,9 @@ export const profile = {
   ],
   bioQuote: 'Acredito que ensinar é transformar vidas e que cada atividade pode abrir novos caminhos para a aprendizagem.',
   research: 'O ensino de Matemática: Libras e tecnologias digitais na educação de surdos em São Luís – MA.',
-  instagram: import.meta.env.VITE_INSTAGRAM || 'https://www.instagram.com/matematica_movimento/',
+  instagram: 'https://www.instagram.com/matematica_movimento/',
   instagramHandle: '@matematica_movimento'
 }
 
-// Formação: exibe apenas o mestrado, dentro da aba recolhida "Formação", na página Sobre.
-export const formacao = [
-  { title: 'Mestrado Profissional em Educação Inclusiva', where: 'UEMA', year: '2025–2026' }
-]
 
 export const initialMaterials: { title: string; description: string; category: string; free: boolean }[] = []

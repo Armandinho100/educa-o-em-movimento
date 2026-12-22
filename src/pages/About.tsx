@@ -1,6 +1,6 @@
 import { Eye, Hand, Instagram, Pencil, Puzzle, School, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { profile, formacao } from '../content'
+import { profile } from '../content'
 
 const beliefs = [
   { icon: Hand, title: 'Libras é uma língua', text: 'Não é um apoio para o português. É a primeira língua de muitos alunos surdos, e o ensino começa por ela.' },
@@ -22,9 +22,10 @@ const audiences = [
 
 export default function About() {
   return <div className="container">
-    <section className="about-lead about-lead-top" aria-labelledby="about-headline" data-reveal>
+    <section className="about-lead about-lead-top" aria-labelledby="about-headline">
       <div className="about-visual-col">
         <div className="about-visual">
+          <div className="about-tiles" aria-hidden="true"/>
           <div className="about-photo">
             <span className="photo-fallback" aria-hidden="true">AC</span>
             <img src="/images/ana-claudia.jpg" alt="Retrato de Ana Claudia" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}/>
@@ -51,7 +52,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="about-section" aria-labelledby="beliefs-title" data-reveal>
+    <section className="about-section" aria-labelledby="beliefs-title">
       <div className="section-heading"><h2 id="beliefs-title">Em que eu acredito</h2></div>
       <div className="about-cards">
         {beliefs.map((b, i) => <article className={`about-card about-card-${i + 1}`} key={b.title}>
@@ -62,7 +63,7 @@ export default function About() {
       </div>
     </section>
 
-    <section className="about-section" aria-labelledby="work-title" data-reveal>
+    <section className="about-section" aria-labelledby="work-title">
       <div className="section-heading"><h2 id="work-title">Como eu trabalho</h2></div>
       <div className="about-cards">
         {work.map(w => <article className="about-card about-card-plain" key={w.title}>
@@ -73,8 +74,15 @@ export default function About() {
       </div>
     </section>
 
+    <section className="about-azulejo" aria-labelledby="tiles-title">
+      <div className="about-swatch" aria-hidden="true"/>
+      <div className="about-azulejo-text">
+        <h2 id="tiles-title">Por que azulejos?</h2>
+        <p>Os azulejos de São Luís cobrem fachadas inteiras com simetria, repetição e rotação. É Matemática que já mora na cidade, e a marca deste espaço existe para lembrar isso.</p>
+      </div>
+    </section>
 
-    <section className="about-section" aria-labelledby="who-title" data-reveal>
+    <section className="about-section about-section-last" aria-labelledby="who-title">
       <div className="section-heading"><h2 id="who-title">Para quem é este espaço</h2></div>
       <div className="audience-list">
         {audiences.map(a => <div className="audience" key={a.title}>
@@ -85,23 +93,5 @@ export default function About() {
       </div>
     </section>
 
-    <section className="about-section about-section-last" data-reveal>
-      <details className="formacao">
-        <summary>
-          <span className="formacao-label">Formação</span>
-          <span className="formacao-toggle">
-            <span className="f-hint f-show">Ver</span><span className="f-hint f-hide">Ocultar</span>
-            <span className="f-dots" aria-hidden="true"><i/><i/><i/></span>
-          </span>
-        </summary>
-        <ul className="formacao-list">
-          {formacao.map(f => <li key={f.title}>
-            <span className="f-title">{f.title}<small>{f.where}</small></span>
-            <span className="f-leader" aria-hidden="true"/>
-            <span className="f-year">{f.year}</span>
-          </li>)}
-        </ul>
-      </details>
-    </section>
   </div>
 }
